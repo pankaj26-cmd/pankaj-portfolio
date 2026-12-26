@@ -698,11 +698,22 @@ document.addEventListener('DOMContentLoaded', () => {
   canvas.addEventListener('pointerdown', e => { dragging = true; dragStartX = e.clientX; dragStartScroll = targetScroll; canvas.style.cursor = 'grabbing'; });
   window.addEventListener('pointerup', () => { dragging = false; canvas.style.cursor = hoveredIdx >= 0 ? 'pointer' : 'grab'; });
   canvas.addEventListener('click', e => {
-    if (Math.abs(e.clientX - dragStartX) > 6) return;
-    if (hoveredIdx >= 0) {
+    if (Math.abs(e.clientX - dragStartX) > 8) return;
+    // Touch devices don't emit hover — hit-test monument directly at tap coordinates!
+    const r = canvas.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    let tapped = hoveredIdx;
+    if (tapped < 0) {
+      let bestD = 78;
+      monumentScreenPos.forEach((p, i) => {
+        const d = Math.abs(mx - p.x);
+        if (d < bestD && my >= p.y - 165 && my <= p.y + 48) { bestD = d; tapped = i; }
+      });
+    }
+    if (tapped >= 0) {
       autoCruise = false; $('#btnCruise').textContent = '▶ Cruise';
-      selectMonument(hoveredIdx, true);
-      showMonumentPopup(hoveredIdx);
+      selectMonument(tapped, true);
+      showMonumentPopup(tapped);
     } else {
       monCard.classList.add('hidden');
     }
@@ -756,8 +767,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Mobile nav & misc
-  $('#mobileMenuBtn').addEventListener('click', () => $('#mobileMenu').classList.toggle('hidden'));
-  $('#mobileMenu').querySelectorAll('a').forEach(a => a.addEventListener('click', () => $('#mobileMenu').classList.add('hidden')));
+  const mobileBtn = $('#mobileMenuBtn');
+  const mobileMenu = $('#mobileMenu');
+  mobileBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    mobileBtn.setAttribute('aria-label', isHidden ? 'Open menu' : 'Close menu');
+    mobileBtn.textContent = isHidden ? '☰' : '✕';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    mobileBtn.setAttribute('aria-label', 'Open menu');
+    mobileBtn.textContent = '☰';
+  }));
   $('#copyHandleBtn').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('@pankaj26-cmd'); showToast('Copied @pankaj26-cmd!'); }
     catch { showToast('github.com/pankaj26-cmd'); }
@@ -787,7 +810,15 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#modalClose').addEventListener('click', () => $('#projectModal').classList.add('hidden'));
   $('#projectModal').addEventListener('click', e => { if (e.target === $('#projectModal')) $('#projectModal').classList.add('hidden'); });
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') $('#projectModal').classList.add('hidden');
+    if (e.key === 'Escape') {
+      $('#projectModal').classList.add('hidden');
+      if (!mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'Open menu');
+        mobileBtn.textContent = '☰';
+      }
+    }
     if (e.target.tagName === 'INPUT') return;
     keys[e.key.toLowerCase()] = true;
     if (e.key.toLowerCase() === 'm') $('#btnSound').click();
