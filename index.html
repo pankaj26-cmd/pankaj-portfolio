@@ -1,235 +1,215 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pankaj Yadav (@pankaj26-cmd) — Independent Software Builder</title>
-  <meta name="description" content="Personal portfolio of Pankaj Yadav (@pankaj26-cmd) — creator of UniversalCast, MonoClock, Limit Crosses, AI Purge Studio, and Dot Clock. Privacy-first, zero-cost Android, Windows, and Web software." />
-  <meta property="og:title" content="Pankaj Yadav (@pankaj26-cmd) — Software Builder & Open-Source Creator" />
-  <meta property="og:description" content="Explore free, privacy-first Android, Windows, and Web apps crafted by Pankaj Yadav. Every project is copyrighted © 2026 Pankaj Yadav (pankaj26-cmd)." />
+  <title>Pankaj Yadav (@pankaj26-cmd) — SUMMIT // 24H Living Portfolio</title>
+  <meta name="description" content="Explore SUMMIT // 24H — the living, interactive 24-hour Himalayan portfolio of Pankaj Yadav (@pankaj26-cmd), creator of UniversalCast, MonoClock, Limit Crosses, AI Purge Studio, and Dot Clock." />
+  <meta property="og:title" content="Pankaj Yadav (@pankaj26-cmd) — SUMMIT // 24H" />
+  <meta property="og:description" content="Interactive 24-hour mountain portfolio featuring live project monuments, hover previews, real-time sky & weather, and © 2026 copyright registry." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://pankaj-portfolio-chi-dusky.vercel.app/assets/pankaj.jpg" />
-  <meta name="theme-color" content="#07090F" />
+  <meta name="theme-color" content="#070B16" />
   <meta name="author" content="Pankaj Yadav (pankaj26-cmd)" />
   <meta name="copyright" content="Copyright © 2026 Pankaj Yadav (pankaj26-cmd)" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2322D3EE' stroke-opacity='0.6' stroke-width='2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23F8FAFC'%3EPY%3C/text%3E%3Ccircle cx='50' cy='15' r='4.5' fill='%2310B981'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B16'/%3E%3Cpath d='M8 46 L24 22 L35 36 L44 26 L56 46 Z' fill='%2300E5FF' fill-opacity='0.28' stroke='%2300E5FF' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23FF6B1A'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <!-- Header Navigation -->
+  <!-- Floating Sticky Header -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Pankaj Yadav Home">
-        <span class="brand-mark">PY<span class="brand-dot"></span></span>
-        <span class="brand-text">
-          <strong>Pankaj Yadav</strong>
-          <small>@pankaj26-cmd</small>
-        </span>
+      <a href="#top" class="brand" aria-label="Pankaj Yadav — SUMMIT // 24H">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Pankaj Yadav</span>
+        <span class="brand-tag mono">SUMMIT // 24H</span>
       </a>
-
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#summit">World</a>
         <a href="#about">About</a>
-        <a href="#featured">Featured</a>
         <a href="#projects">Projects</a>
         <a href="#stack">Stack</a>
         <a href="#copyright">Copyrights</a>
       </nav>
-
       <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark theme" title="Switch theme">
-          <span id="themeIcon">☀️</span>
-        </button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">
-          GitHub ↗
-        </a>
+        <button id="btnSound" class="pill-btn" type="button" title="Toggle Web Audio SFX (M)">🔇 SFX</button>
+        <a class="btn-outline-cyan" href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
       </div>
     </div>
-
     <div id="mobileMenu" class="mobile-menu hidden">
-      <a href="#about">About</a>
-      <a href="#featured">Featured</a>
-      <a href="#projects">Projects</a>
-      <a href="#stack">Stack</a>
+      <a href="#summit">Living World</a>
+      <a href="#about">About Me</a>
+      <a href="#projects">All Projects</a>
+      <a href="#stack">Tech Stack</a>
       <a href="#copyright">Copyrights</a>
       <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero container">
-      <div class="hero-content reveal">
-        <div class="pill-row">
-          <span class="status-pill"><span class="pulse-dot"></span>Building open-source apps · ₹0 Forever</span>
-          <span class="mono-pill">© 2026 Pankaj Yadav</span>
+    <!-- ========== FULL-BLEED LIVING WORLD: SUMMIT // 24H ========== -->
+    <section id="summit" class="summit-hero" aria-label="Interactive 24-hour mountain portfolio world">
+      <canvas id="summitCanvas" width="1440" height="720"></canvas>
+
+      <!-- Floating Hover Tooltip (appears right beside hovered project monument!) -->
+      <div id="hoverTooltip" class="hover-tooltip hidden" role="tooltip">
+        <div class="ht-top">
+          <span id="htIcon" class="ht-icon">📡</span>
+          <div class="ht-titles">
+            <strong id="htName">UniversalCast</strong>
+            <span id="htMeta" class="mono">v2.3.4 · MIT · C# / Kotlin</span>
+          </div>
+        </div>
+        <p id="htDesc"></p>
+        <div id="htTags" class="ht-tags"></div>
+        <div class="ht-hint mono">Click monument to focus &amp; run live demo →</div>
+      </div>
+
+      <!-- Top Overlay HUD -->
+      <div class="summit-hud-top container">
+        <div class="hud-intro glass-dark">
+          <img src="assets/pankaj.jpg" alt="Pankaj Yadav" class="hud-avatar" />
+          <div>
+            <div class="hud-eyebrow mono"><span class="pulse-dot"></span> @pankaj26-cmd · INDEPENDENT BUILDER</div>
+            <h1>Free, privacy-first software built for <span class="cyan">Android, Windows &amp; Web.</span></h1>
+          </div>
         </div>
 
-        <h1>I build fast, privacy-first software for <span class="gradient-text">Android, Windows &amp; the Web.</span></h1>
-
-        <p class="hero-lead">
-          Hi, I'm <strong>Pankaj Yadav</strong> (<code>@pankaj26-cmd</code>) — an independent software builder focused on practical, zero-cost tools with no ads, no forced subscriptions, and no unnecessary cloud lock-in.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary btn-lg">Explore My Projects</a>
-          <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">Try UniversalCast Live ↗</a>
-          <button id="copyHandleBtn" class="btn btn-ghost btn-lg" type="button">Copy @pankaj26-cmd</button>
-        </div>
-
-        <div class="hero-stats" aria-label="Quick GitHub metrics">
-          <div class="stat-box">
-            <strong id="statRepos">5</strong>
-            <span>Public Projects</span>
-          </div>
-          <div class="stat-box">
-            <strong>MIT</strong>
-            <span>Licensed &amp; Copyrighted</span>
-          </div>
-          <div class="stat-box">
-            <strong>₹0</strong>
-            <span>Ads &amp; Cloud Fees</span>
-          </div>
-          <div class="stat-box">
-            <strong id="statSince">2020</strong>
-            <span>On GitHub Since</span>
-          </div>
+        <div class="hud-stats glass-dark">
+          <div id="skyStatus" class="mono hud-clock">21:00 · AURORA</div>
+          <div id="relicCounter" class="mono hud-relics">RELICS 0 / 5</div>
         </div>
       </div>
 
-      <aside class="hero-profile reveal">
-        <div class="profile-card">
-          <div class="profile-avatar-wrap">
-            <img id="profileAvatar" src="assets/pankaj.jpg" alt="Pankaj Yadav (@pankaj26-cmd)" width="120" height="120" loading="eager" />
-            <span class="verified-badge" title="Copyright Owner">✓</span>
+      <!-- Active Monument Detail Card (bottom-left) -->
+      <div class="summit-hud-bottom container">
+        <div id="monumentCard" class="monument-card glass-dark">
+          <div class="mc-head">
+            <div>
+              <div id="mTag" class="mono mc-tag">01 · SIGNAL TOWER</div>
+              <h2 id="mTitle">UniversalCast v2.3.4</h2>
+            </div>
+            <span id="mBadge" class="mc-badge mono">MIT · Live</span>
           </div>
-          <h2>Pankaj Yadav</h2>
-          <p class="mono muted">@pankaj26-cmd</p>
-          <p class="profile-bio">Crafting native Kotlin &amp; Jetpack Compose apps, C# / Avalonia Windows desktop tools, and zero-cost WebRTC &amp; Cloudflare edge apps.</p>
-
-          <div class="profile-meta">
-            <div><span>Platforms</span><strong>Android · Windows · Web</strong></div>
-            <div><span>Core Focus</span><strong>P2P, Privacy, Minimal UI</strong></div>
-            <div><span>Copyright</span><strong>© 2026 Pankaj Yadav</strong></div>
-            <div><span>GitHub Sync</span><strong id="syncStatus">Live Ready</strong></div>
+          <p id="mDesc">Twin radio dishes beaming encrypted AES-256-GCM packets across the valley (Windows, Android &amp; Browser).</p>
+          <div class="mc-actions">
+            <button id="mActionBtn" class="btn-solid-cyan" type="button">⚡ Fire Live Cast Beam</button>
+            <a id="mRepoLink" class="btn-glass" href="https://github.com/pankaj26-cmd/UniversalCast" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a id="mLiveLink" class="btn-glass" href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
           </div>
-
-          <a href="https://github.com/pankaj26-cmd?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full">
-            View All GitHub Repositories ↗
-          </a>
+          <div id="mFeedback" class="mono mc-feedback"></div>
         </div>
-      </aside>
+
+        <!-- Hint Pill (bottom-right) -->
+        <div class="hud-hint glass-dark mono">
+          Hover any peak for info · Drag / ← → / Scroll to explore
+        </div>
+      </div>
+
+      <!-- Achievement Toast -->
+      <div id="worldToast" class="world-toast glass-dark hidden" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- About & Principles -->
+    <!-- ========== INTERACTIVE WORLD CONTROL DECK ========== -->
+    <section class="world-deck">
+      <div class="container deck-grid">
+        <div class="deck-box">
+          <div class="deck-label-row">
+            <span class="mono deck-label">24-HOUR REAL-TIME SKY</span>
+            <span id="hourReadout" class="mono cyan">21:00</span>
+          </div>
+          <input id="sunSlider" type="range" min="0" max="1439" value="1260" class="sun-slider" aria-label="Time of day" />
+          <div class="chip-row">
+            <button data-hour="auto" class="hr-btn active" type="button">Live Clock</button>
+            <button data-hour="370" class="hr-btn" type="button">Dawn</button>
+            <button data-hour="740" class="hr-btn" type="button">Noon</button>
+            <button data-hour="1080" class="hr-btn" type="button">Sunset</button>
+            <button data-hour="1320" class="hr-btn" type="button">Aurora</button>
+          </div>
+        </div>
+
+        <div class="deck-box">
+          <span class="mono deck-label">WEATHER VFX</span>
+          <div class="chip-row">
+            <button data-wx="aurora" class="wx-btn active" type="button">🌌 Aurora</button>
+            <button data-wx="clear" class="wx-btn" type="button">✨ Clear</button>
+            <button data-wx="rain" class="wx-btn" type="button">🌧 Rain</button>
+            <button data-wx="storm" class="wx-btn" type="button">⛈ Storm</button>
+          </div>
+        </div>
+
+        <div class="deck-box">
+          <div class="deck-label-row">
+            <span class="mono deck-label">FAST TRAVEL · 5 PROJECT PEAKS</span>
+            <button id="btnCruise" class="mini-action mono" type="button">▶ Cruise</button>
+          </div>
+          <div id="pinButtons" class="chip-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ME & FOCUS TIMER ========== -->
     <section id="about" class="section container">
-      <div class="section-head reveal">
-        <span class="eyebrow">About Me</span>
-        <h2>Software that respects users, devices, and zero-cost engineering.</h2>
-        <p>Every tool I ship starts from a real everyday problem — screen mirroring without paying for cloud relays, staying focused across social apps, minimalist AMOLED clocks, or keeping personal media private.</p>
-      </div>
-
-      <div class="principles-grid">
-        <article class="card principle-card reveal">
-          <span class="p-icon">🔒</span>
-          <h3>Privacy-First Architecture</h3>
-          <p>Local-first storage, AES-256-GCM end-to-end encryption, ECDH key exchange, and SHA-256 verified file transfers. Your data stays yours.</p>
-        </article>
-        <article class="card principle-card reveal">
-          <span class="p-icon">💸</span>
-          <h3>₹0 Forever Philosophy</h3>
-          <p>Engineered to run free using direct peer-to-peer WebRTC, static hosting, local SQLite, and free-tier serverless Durable Objects — no paywalls or ads.</p>
-        </article>
-        <article class="card principle-card reveal">
-          <span class="p-icon">📱</span>
-          <h3>Native Craft Across Screens</h3>
-          <p>Responsive UIs built natively with Kotlin &amp; Jetpack Compose for Android, C#/.NET &amp; Avalonia for Windows, and lightweight zero-bloat Web frontends.</p>
-        </article>
-        <article class="card principle-card reveal">
-          <span class="p-icon">⚖️</span>
-          <h3>Clear Ownership &amp; License</h3>
-          <p>All public repositories carry explicit <strong>Copyright © 2026 Pankaj Yadav (pankaj26-cmd)</strong> notices and verified MIT License terms.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Featured Flagship Project -->
-    <section id="featured" class="section container">
-      <div class="featured-card reveal">
-        <div class="featured-copy">
-          <div class="pill-row">
-            <span class="badge badge-live">★ Flagship Project</span>
-            <span class="badge mono">v2.3.4</span>
-            <span class="badge badge-license">MIT · © 2026 Pankaj Yadav</span>
+      <div class="about-grid">
+        <div class="about-photo-card">
+          <img src="assets/pankaj.jpg" alt="Pankaj Yadav in the mountains" class="about-portrait" />
+          <div class="about-photo-cap">
+            <strong>Pankaj Yadav</strong>
+            <span class="mono">@pankaj26-cmd · India · GitHub since <span id="statSince">2020</span></span>
           </div>
-          <h2>UniversalCast</h2>
-          <p>
-            Free, open-source, offline-first and any-network screen mirroring across <strong>Windows 10/11</strong>, <strong>Android</strong>, and <strong>any web browser</strong>. Features WebRTC HD P2P streaming, AES-256-GCM encrypted relay fallback, two-way live voice mic &amp; chat, lossless SHA-256 file transfers, MediaSession ±10s remote controls, and in-app updates.
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow mono">About The Builder</span>
+          <h2>I build tools that stay fast, private, and ₹0 to run forever.</h2>
+          <p class="muted">
+            Every app on this mountain began as a real problem I wanted solved cleanly — screen mirroring without paying for relays, a pure-black AMOLED clock gallery, a shared daily social-media budget, and local privacy tools that never upload your media.
           </p>
-          <ul class="feature-list">
-            <li>End-to-end encrypted LAN + global Cloudflare Durable Objects relay</li>
-            <li>Zero-install browser streaming via shareable room links</li>
-            <li>Real-time chat, emojis, voice notes &amp; live mic talkback</li>
-            <li>Keyboard shortcuts &amp; remote Play/Pause/Seek/Volume controls</li>
-          </ul>
-          <div class="featured-actions">
-            <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Web App ↗</a>
-            <a href="https://github.com/pankaj26-cmd/UniversalCast/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download v2.3.4 (EXE / APK) ↗</a>
-            <a href="https://github.com/pankaj26-cmd/UniversalCast" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Source Code ↗</a>
+
+          <div class="pillars-grid">
+            <div class="pillar">
+              <strong>🔒 Privacy-First</strong>
+              <span>AES-256-GCM, ECDH P-256, SHA-256 &amp; local SQLite storage.</span>
+            </div>
+            <div class="pillar">
+              <strong>💸 ₹0 Architecture</strong>
+              <span>WebRTC P2P, Cloudflare Durable Objects &amp; Vercel Hobby.</span>
+            </div>
+            <div class="pillar">
+              <strong>📱 Cross-Platform</strong>
+              <span>Native Kotlin/Compose, C#/.NET Avalonia &amp; Web.</span>
+            </div>
+            <div class="pillar">
+              <strong>⚖️ Verified Ownership</strong>
+              <span>All 11 GitHub repos carry © 2026 Pankaj Yadav notices.</span>
+            </div>
           </div>
-        </div>
-        <div class="featured-visual" aria-label="UniversalCast architecture snapshot">
-          <div class="arch-window">
-            <div class="arch-bar">
-              <span></span><span></span><span></span>
-              <small class="mono">universalcast-p2p.vercel.app</small>
-            </div>
-            <div class="arch-body">
-              <div class="arch-node">
-                <small>SENDER</small>
-                <strong>Android / Windows</strong>
-                <span>MediaProjection · Native 1:1</span>
-              </div>
-              <div class="arch-link">
-                <span class="mono">AES-256-GCM · WebRTC DTLS-SRTP</span>
-                <div class="arch-line"></div>
-              </div>
-              <div class="arch-node arch-node-accent">
-                <small>RECEIVER</small>
-                <strong>PC · Phone · Browser</strong>
-                <span>Live Video · Audio · Chat · Files</span>
-              </div>
-              <div class="arch-footer mono">
-                <span>Cost: ₹0 forever</span>
-                <span>© 2026 Pankaj Yadav</span>
-              </div>
-            </div>
+
+          <div class="about-actions">
+            <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-solid-cyan">Open UniversalCast Live ↗</a>
+            <button id="copyHandleBtn" class="btn-glass" type="button">Copy @pankaj26-cmd</button>
+            <button id="btnPomoToggle" class="btn-glass" type="button">⏱ Focus Timer (25:00)</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- All GitHub Projects -->
+    <!-- ========== ALL GITHUB PROJECTS GALLERY ========== -->
     <section id="projects" class="section container">
-      <div class="section-head split-head reveal">
+      <div class="section-head split-head">
         <div>
-          <span class="eyebrow">GitHub Showcase</span>
-          <h2>All Public Projects</h2>
-          <p>Automatically synced with <code>github.com/pankaj26-cmd</code>. Click any project for full details, downloads, and copyright attribution.</p>
+          <span class="eyebrow mono">GitHub Showcase · Hover Any Card</span>
+          <h2>All Public Projects (<span id="statRepos">5</span>)</h2>
+          <p class="muted">Auto-synced with <code>github.com/pankaj26-cmd</code>. Hover cards for quick summary, click for full specs, downloads &amp; copyright.</p>
         </div>
-        <div class="search-wrap">
-          <input id="projectSearch" type="search" placeholder="Search projects, stack, features..." aria-label="Search projects" />
-        </div>
+        <input id="projectSearch" class="search-input" type="search" placeholder="Search projects, stack, features..." aria-label="Search projects" />
       </div>
 
-      <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+      <div class="filter-row" role="tablist" aria-label="Filter projects">
         <button class="filter-chip active" data-filter="all" type="button">All (5)</button>
         <button class="filter-chip" data-filter="android" type="button">Android</button>
         <button class="filter-chip" data-filter="windows" type="button">Windows</button>
@@ -240,71 +220,50 @@
       <div id="projectsGrid" class="projects-grid"></div>
     </section>
 
-    <!-- Skills & Tech Stack -->
+    <!-- ========== TECH STACK ========== -->
     <section id="stack" class="section container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Tech Stack</span>
-        <h2>Tools I ship with every day.</h2>
+      <div class="section-head">
+        <span class="eyebrow mono">Tech Stack</span>
+        <h2>Built with modern, zero-bloat tools.</h2>
       </div>
-
       <div class="stack-grid">
-        <div class="card stack-card reveal">
+        <div class="panel">
           <h3>Android Native</h3>
-          <div class="tag-cloud">
-            <span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>MediaProjection</span><span>MediaSession</span><span>WebRTC</span><span>Live Wallpaper</span><span>DreamService</span>
-          </div>
+          <div class="tag-cloud"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>MediaProjection</span><span>MediaSession</span><span>WebRTC</span><span>DreamService</span></div>
         </div>
-        <div class="card stack-card reveal">
+        <div class="panel">
           <h3>Windows Desktop</h3>
-          <div class="tag-cloud">
-            <span>C#</span><span>.NET 10</span><span>Avalonia UI</span><span>Win32 Interop</span><span>SQLite</span><span>Self-Contained EXE</span>
-          </div>
+          <div class="tag-cloud"><span>C#</span><span>.NET 10</span><span>Avalonia UI</span><span>Win32 Interop</span><span>SQLite</span><span>Single-File EXE</span></div>
         </div>
-        <div class="card stack-card reveal">
-          <h3>Web &amp; Edge (₹0 Stack)</h3>
-          <div class="tag-cloud">
-            <span>HTML5 / CSS3</span><span>Vanilla JS</span><span>WebRTC P2P</span><span>WebSockets</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>Vercel Hobby</span>
-          </div>
+        <div class="panel">
+          <h3>Web &amp; ₹0 Edge</h3>
+          <div class="tag-cloud"><span>HTML5 / CSS3</span><span>JavaScript</span><span>WebRTC P2P</span><span>WebSockets</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>Vercel Hobby</span></div>
         </div>
-        <div class="card stack-card reveal">
-          <h3>Security &amp; Tooling</h3>
-          <div class="tag-cloud">
-            <span>AES-256-GCM</span><span>ECDH / ECDSA P-256</span><span>SHA-256</span><span>Python</span><span>GitHub Actions</span><span>In-App Updates</span>
-          </div>
+        <div class="panel">
+          <h3>Security &amp; Media</h3>
+          <div class="tag-cloud"><span>AES-256-GCM</span><span>ECDH P-256</span><span>SHA-256</span><span>Python</span><span>GitHub Releases</span><span>In-App Updates</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Copyright & Licensing Registry -->
+    <!-- ========== COPYRIGHT REGISTRY ========== -->
     <section id="copyright" class="section container">
-      <div class="card copyright-card reveal">
+      <div class="panel copyright-panel">
         <div class="section-head">
-          <span class="eyebrow">Copyright &amp; Licensing</span>
-          <h2>Ownership Notice Across All GitHub Projects</h2>
-          <p>
-            All original source code, documentation, user interface designs, icons, and releases published under
-            <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">github.com/pankaj26-cmd</a>
-            are copyrighted by <strong>Pankaj Yadav (@pankaj26-cmd)</strong>.
+          <span class="eyebrow mono">Copyright &amp; Licensing Registry</span>
+          <h2>© 2026 Pankaj Yadav (@pankaj26-cmd)</h2>
+          <p class="muted">
+            Every public repository below is licensed under the <strong>MIT License</strong> with explicit attribution. All 5 private repositories carry proprietary <strong>All Rights Reserved</strong> copyright notices (kept private and off this public page).
           </p>
         </div>
-
         <div class="table-wrap">
           <table class="license-table">
             <thead>
-              <tr>
-                <th>Repository</th>
-                <th>Primary Language</th>
-                <th>Copyright Holder</th>
-                <th>License</th>
-              </tr>
+              <tr><th>Repository</th><th>Stack</th><th>Copyright</th><th>License</th></tr>
             </thead>
             <tbody id="licenseTableBody"></tbody>
           </table>
         </div>
-
-        <p class="copyright-legal mono">
-          Copyright © 2026 Pankaj Yadav (@pankaj26-cmd). All rights reserved under the terms of each repository's MIT License. Retain the copyright and license notice in any copies, forks, or redistributions.
-        </p>
       </div>
     </section>
   </main>
@@ -313,30 +272,39 @@
   <div id="projectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button id="modalClose" class="icon-btn modal-close" type="button" aria-label="Close modal">✕</button>
-      <div class="pill-row" id="modalBadges"></div>
+      <div id="modalBadges" class="chip-row"></div>
       <h2 id="modalTitle">Project</h2>
       <p id="modalDesc" class="muted"></p>
       <div id="modalHighlights" class="modal-highlights"></div>
-      <div class="modal-copyright mono" id="modalCopyright"></div>
-      <div class="modal-actions" id="modalActions"></div>
+      <div id="modalCopyright" class="mono modal-copyright"></div>
+      <div id="modalActions" class="mc-actions"></div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <!-- Optional Focus Timer Floating Widget (Limit Crosses vibe!) -->
+  <div id="pomoWidget" class="pomo-widget glass-dark hidden">
+    <div class="pomo-head">
+      <span class="mono">⏳ FOCUS TIMER</span>
+      <button id="pomoClose" type="button" aria-label="Close timer">✕</button>
+    </div>
+    <div id="pomoTime" class="mono pomo-time">25:00</div>
+    <div class="pomo-btns">
+      <button id="pomoStart" class="btn-solid-cyan" type="button">Start</button>
+      <button id="pomoReset" class="btn-glass" type="button">Reset</button>
+    </div>
+  </div>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <strong>Pankaj Yadav (@pankaj26-cmd)</strong>
-        <p class="muted">Copyright © 2026 Pankaj Yadav. All projects &amp; website content © 2026 Pankaj Yadav · MIT License.</p>
+        <p class="muted">SUMMIT // 24H · Copyright © 2026 Pankaj Yadav. All public repositories licensed under MIT.</p>
       </div>
       <div class="footer-links">
+        <a href="#summit">Summit World</a>
         <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer">UniversalCast</a>
-        <a href="https://github.com/pankaj26-cmd/UniversalCast/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="#top">Back to Top ↑</a>
+        <a href="#top">Top ↑</a>
       </div>
     </div>
   </footer>
