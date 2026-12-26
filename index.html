@@ -1,364 +1,1925 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pankaj Yadav (@pankaj26-cmd) — SUMMIT // 24H Living Portfolio</title>
-  <meta name="description"
-    content="Explore SUMMIT // 24H — the living, interactive 24-hour Himalayan portfolio of Pankaj Yadav (@pankaj26-cmd), creator of UniversalCast, MonoClock, Limit Crosses, AI Purge Studio, and Dot Clock." />
-  <meta property="og:title" content="Pankaj Yadav (@pankaj26-cmd) — SUMMIT // 24H" />
-  <meta property="og:description"
-    content="Interactive 24-hour mountain portfolio featuring live project monuments, hover previews, real-time sky & weather, and © 2026 copyright registry." />
+  <title>Pankaj Yadav (@pankaj26-cmd) — ORBIT // OS v3 Interactive Portfolio</title>
+  <meta name="description" content="Explore ORBIT // OS v3 — the interactive 3D-style space-station portfolio of Pankaj Yadav (@pankaj26-cmd), creator of UniversalCast, MonoClock, Limit Crosses, AI Purge Studio, and Dot Clock. ₹0 forever architecture." />
+  <meta property="og:title" content="Pankaj Yadav (@pankaj26-cmd) — ORBIT // OS v3" />
+  <meta property="og:description" content="Playable orbital portfolio featuring a full Commander Dossier, fly-to docking, 6 real interactive mini-apps (including a local photo metadata cleaner & fullscreen clocks), Pilot Pass PNG generator, and © 2026 copyright registry." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pankaj-portfolio-chi-dusky.vercel.app" />
   <meta property="og:image" content="https://pankaj-portfolio-chi-dusky.vercel.app/assets/pankaj.jpg" />
-  <meta name="theme-color" content="#070B16" />
+  <meta name="theme-color" content="#020510" />
   <meta name="author" content="Pankaj Yadav (pankaj26-cmd)" />
   <meta name="copyright" content="Copyright © 2026 Pankaj Yadav (pankaj26-cmd)" />
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B16'/%3E%3Cpath d='M8 46 L24 22 L35 36 L44 26 L56 46 Z' fill='%2300E5FF' fill-opacity='0.28' stroke='%2300E5FF' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23FF6B1A'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020510'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2322d3ee'/%3E%3Ccircle cx='49' cy='21' r='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --glass: rgba(8, 13, 28, 0.76);
+      --glass-border: rgba(148, 210, 255, 0.25);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020510;
+      color: #e6f1ff;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hud-btn {
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hud-btn:hover { transform: translateY(-1px); border-color: rgba(34, 211, 238, 0.68); }
+    .hud-btn:active { transform: translateY(0) scale(0.97); }
+    .scanlines::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 3px);
+      z-index: 4;
+    }
+    /* Airlock Blast Doors — Cinematic Translucent Bulkheads */
+    .door-panel {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 50.2%;
+      background:
+        radial-gradient(circle at 100% 50%, rgba(34,211,238,0.13), transparent 52%),
+        radial-gradient(circle at 20% 18%, rgba(139,92,246,0.14), transparent 48%),
+        linear-gradient(rgba(34,211,238,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,0.03) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(5,10,24,0.92) 0%, rgba(3,7,18,0.88) 50%, rgba(5,10,24,0.94) 100%);
+      background-size: auto, auto, 48px 48px, 48px 48px, auto;
+      transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+      z-index: 51;
+    }
+    #doorLeft {
+      left: 0;
+      border-right: 1px solid rgba(34, 211, 238, 0.45);
+      box-shadow: inset -28px 0 60px rgba(0,0,0,0.65);
+    }
+    #doorRight {
+      right: 0;
+      border-left: 1px solid rgba(34, 211, 238, 0.45);
+      box-shadow: inset 28px 0 60px rgba(0,0,0,0.65);
+      background:
+        radial-gradient(circle at 0% 50%, rgba(34,211,238,0.13), transparent 52%),
+        radial-gradient(circle at 80% 82%, rgba(56,189,248,0.12), transparent 48%),
+        linear-gradient(rgba(34,211,238,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,0.03) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(5,10,24,0.92) 0%, rgba(3,7,18,0.88) 50%, rgba(5,10,24,0.94) 100%);
+      background-size: auto, auto, 48px 48px, 48px 48px, auto;
+    }
+    .doors-open #doorLeft { transform: translateX(-101%); }
+    .doors-open #doorRight { transform: translateX(101%); }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinSlowRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .ring-spin { animation: spinSlow 46s linear infinite; }
+    .ring-spin-rev { animation: spinSlowRev 62s linear infinite; }
+    .dossier-card {
+      background: linear-gradient(145deg, rgba(8, 15, 34, 0.88), rgba(6, 10, 24, 0.82));
+      border: 1px solid rgba(148, 210, 255, 0.24);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34,211,238,0.08) inset, 0 0 70px rgba(34,211,238,0.08);
+    }
+    .manifest-item:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.08);
+      transform: translateY(-2px);
+    }
+    /* Docking Clamp Overlay */
+    .dock-clamp {
+      position: fixed;
+      width: 90px; height: 90px;
+      border-color: var(--cyan);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      z-index: 36;
+    }
+    .dock-active .dock-clamp { opacity: 0.95; }
+    .dock-tl { top: 50%; left: 50%; border-top: 3px solid; border-left: 3px solid; transform: translate(-220%, -220%); }
+    .dock-tr { top: 50%; left: 50%; border-top: 3px solid; border-right: 3px solid; transform: translate(120%, -220%); }
+    .dock-bl { top: 50%; left: 50%; border-bottom: 3px solid; border-left: 3px solid; transform: translate(-220%, 120%); }
+    .dock-br { top: 50%; left: 50%; border-bottom: 3px solid; border-right: 3px solid; transform: translate(120%, 120%); }
+    .dock-locked .dock-tl { transform: translate(-115%, -115%); }
+    .dock-locked .dock-tr { transform: translate(15%, -115%); }
+    .dock-locked .dock-bl { transform: translate(-115%, 15%); }
+    .dock-locked .dock-br { transform: translate(15%, 15%); }
+    /* Hull shake */
+    @keyframes hullShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-2px, -3px); }
+      80% { transform: translate(2px, 2px); }
+    }
+    .shaking { animation: hullShake 0.34s linear; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.28); opacity: 0.68; } }
+    .pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+    .safe-top { padding-top: max(0.55rem, env(safe-area-inset-top)); }
+    .safe-bot { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+    .nice-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .nice-scroll::-webkit-scrollbar-thumb { background: rgba(148, 210, 255, 0.3); border-radius: 999px; }
+    .nice-scroll::-webkit-scrollbar-track { background: transparent; }
+    @media (max-width: 720px) {
+      #joyWrap { display: none !important; }
+      #radarWrap { width: 96px !important; height: 106px !important; right: 10px !important; bottom: 88px !important; }
+      #missionPills { max-width: 100vw; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .door-panel, .dock-clamp, .hud-btn { transition: none !important; }
+      .pulse-dot, .shaking, .ring-spin, .ring-spin-rev { animation: none !important; }
+    }
+  </style>
 </head>
+<body class="scanlines">
+  <div id="app" class="relative w-full h-full overflow-hidden">
+    <!-- Main 3D Orbital Canvas -->
+    <canvas id="spaceCanvas" class="fixed inset-0 w-full h-full cursor-grab active:cursor-grabbing z-0 touch-none"></canvas>
 
-<body>
-  <!-- Floating Sticky Header -->
-  <header class="site-header" id="top">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Pankaj Yadav — SUMMIT // 24H">
-        <span class="brand-dot"></span>
-        <span class="brand-name">Pankaj Yadav</span>
-        <span class="brand-tag mono">SUMMIT // 24H</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#summit">World</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#stack">Stack</a>
-        <a href="#copyright">Copyrights</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="btnSound" class="pill-btn" type="button" title="Toggle Web Audio SFX (M)">🔇 SFX</button>
-        <a class="btn-outline-instagram" href="https://www.instagram.com/26thpank/" target="_blank"
-          rel="noopener noreferrer">@26thpank ↗</a>
-        <a class="btn-outline-linkedin" href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank"
-          rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="btn-outline-cyan" href="https://github.com/pankaj26-cmd" target="_blank"
-          rel="noopener noreferrer">GitHub ↗</a>
-        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    <!-- Docking Reticle & Clamps -->
+    <div id="dockOverlay" class="pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-200 flex items-center justify-center">
+      <div class="dock-clamp dock-tl"></div>
+      <div class="dock-clamp dock-tr"></div>
+      <div class="dock-clamp dock-bl"></div>
+      <div class="dock-clamp dock-br"></div>
+      <div class="glass rounded-full px-4 py-1.5 mono text-xs text-cyan-200 tracking-widest mt-44 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-dot"></span>
+        <span id="dockStatus">APPROACHING...</span>
+        <span id="dockDist" class="text-amber-300 font-bold">420m</span>
       </div>
     </div>
-    <nav id="mobileMenu" class="mobile-menu hidden" aria-label="Mobile Navigation">
-      <a href="#summit">Living World</a>
-      <a href="#about">About Me</a>
-      <a href="#projects">All Projects</a>
-      <a href="#stack">Tech Stack</a>
-      <a href="#copyright">Copyrights</a>
-      <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener noreferrer">Instagram (@26thpank)
-        ↗</a>
-      <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener noreferrer">LinkedIn
-        Profile ↗</a>
-      <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-    </nav>
-  </header>
 
-  <main>
-    <!-- ========== FULL-BLEED LIVING WORLD: SUMMIT // 24H ========== -->
-    <section id="summit" class="summit-hero" aria-label="Interactive 24-hour mountain portfolio world">
-      <canvas id="summitCanvas" width="1440" height="720"></canvas>
+    <!-- Airlock Entrance Overlay: Full-Screen Widescreen Builder Dossier -->
+    <div id="introLayer" class="fixed inset-0 z-50 flex items-start lg:items-center justify-center overflow-x-hidden overflow-y-auto nice-scroll p-2.5 sm:p-6">
+      <div id="doorLeft" class="door-panel flex flex-col justify-between p-6 pointer-events-none">
+        <div class="hidden lg:block opacity-45 mono text-[10px] tracking-[0.3em] text-cyan-300">
+          STATION: ORBIT // OS v3.0<br/>STATUS: ONLINE · ₹0 FOREVER
+        </div>
+        <div class="hidden lg:block opacity-35 mono text-[10px] tracking-[0.26em] text-slate-400">
+          INDIA · GITHUB SINCE 2020<br/>PUBLIC MIT: 6 · PRIVATE: 5
+        </div>
+      </div>
+      <div id="doorRight" class="door-panel flex flex-col justify-between items-end p-6 pointer-events-none text-right">
+        <div class="hidden lg:block opacity-45 mono text-[10px] tracking-[0.3em] text-cyan-300">
+          CORE: DTLS-SRTP / AES-256<br/>VERIFIED © 2026
+        </div>
+        <div class="hidden lg:block opacity-35 mono text-[10px] tracking-[0.26em] text-slate-400">
+          ANDROID · WINDOWS · WEB<br/>ZERO PAID CLOUD
+        </div>
+      </div>
 
-      <!-- Top Overlay HUD -->
-      <div class="summit-hud-top container">
-        <div class="hud-intro glass-dark">
-          <img src="assets/pankaj.jpg" alt="Pankaj Yadav" class="hud-avatar" />
-          <div>
-            <div class="hud-eyebrow mono"><span class="pulse-dot"></span> @pankaj26-cmd · INDEPENDENT BUILDER</div>
-            <h1>Free, privacy-first software built for <span class="cyan">Android, Windows &amp; Web.</span></h1>
+      <!-- Subtle Orbital Rings Behind Dossier -->
+      <div class="pointer-events-none fixed inset-0 z-[55] flex items-center justify-center overflow-hidden">
+        <div class="ring-spin w-[680px] h-[680px] rounded-full border border-cyan-400/10"></div>
+        <div class="ring-spin-rev fixed w-[940px] h-[940px] rounded-full border border-dashed border-violet-400/10"></div>
+      </div>
+
+      <!-- Main Widescreen Portfolio Dossier -->
+      <div id="introCard" class="relative z-[60] w-full max-w-6xl dossier-card rounded-3xl overflow-hidden my-auto transition-all duration-700">
+        <!-- Top Status Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 py-3 border-b border-white/10 bg-black/25">
+          <div class="flex items-center gap-2 mono text-[10px] sm:text-[11px] tracking-[0.22em] text-cyan-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+            <span>ORBIT // OS · v3.0 · COMMANDER DOSSIER</span>
+          </div>
+          <div class="flex items-center gap-3 mono text-[10px] text-slate-400">
+            <span>INDIA</span>
+            <span class="hidden sm:inline">·</span>
+            <span class="hidden sm:inline">GITHUB SINCE 2020</span>
+            <span>·</span>
+            <span class="text-emerald-300">₹0 FOREVER</span>
           </div>
         </div>
 
-        <div class="hud-stats glass-dark">
-          <div id="skyStatus" class="mono hud-clock">21:00 · AURORA</div>
-          <div id="relicCounter" class="mono hud-relics">RELICS 0 / 5</div>
-        </div>
-      </div>
-
-      <!-- Active Monument Detail Card (bottom-left) -->
-      <div class="summit-hud-bottom container">
-        <div id="monumentCard" class="monument-card glass-dark hidden">
-          <div class="mc-head">
+        <!-- Two-Column Portfolio Identity Grid -->
+        <div class="grid lg:grid-cols-12 gap-5 sm:gap-6 p-5 sm:p-7">
+          <!-- LEFT: Personal Profile, Story & Socials -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4">
             <div>
-              <div id="mTag" class="mono mc-tag">01 · SIGNAL TOWER</div>
-              <h2 id="mTitle">UniversalCast v2.3.4</h2>
+              <div class="flex items-center gap-4">
+                <div class="relative shrink-0">
+                  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-0.5 bg-gradient-to-tr from-cyan-400 via-sky-400 to-violet-400 shadow-[0_0_32px_rgba(34,211,238,0.35)]">
+                    <img id="portraitImg" src="assets/pankaj.jpg" alt="Pankaj Yadav" class="w-full h-full object-cover rounded-[14px] bg-slate-950" />
+                  </div>
+                  <span class="absolute -bottom-1.5 -right-1.5 w-4 h-4 rounded-full bg-emerald-400 border-2 border-slate-950" title="Active builder"></span>
+                </div>
+                <div class="min-w-0">
+                  <div class="mono text-[10px] tracking-[0.22em] text-cyan-300 uppercase">Independent Software Builder</div>
+                  <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-white via-cyan-100 to-violet-200 bg-clip-text text-transparent">
+                    Pankaj Yadav
+                  </h1>
+                  <div class="text-xs mono text-slate-300 mt-0.5">@pankaj26-cmd · India</div>
+                </div>
+              </div>
+
+              <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                I build fast, privacy-first tools that stay <strong class="text-emerald-300">₹0 to run forever</strong>. Every app started as a real problem I wanted solved cleanly — screen mirroring without paid relays, a pure-black AMOLED clock gallery, a shared daily social-media budget, and offline privacy tools that never upload your media.
+              </p>
+
+              <!-- Real Profile Facts Grid -->
+              <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                  <div class="mono text-[9px] text-slate-400 uppercase">Base &amp; Timeline</div>
+                  <div class="font-semibold text-slate-100 mt-0.5">India · Since 2020</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                  <div class="mono text-[9px] text-slate-400 uppercase">Repositories</div>
+                  <div class="font-semibold text-slate-100 mt-0.5">6 Public MIT · 5 Private</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                  <div class="mono text-[9px] text-slate-400 uppercase">Platforms</div>
+                  <div class="font-semibold text-slate-100 mt-0.5">Android · Windows · Web</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                  <div class="mono text-[9px] text-slate-400 uppercase">Architecture</div>
+                  <div class="font-semibold text-cyan-200 mt-0.5">P2P · Edge · Local-First</div>
+                </div>
+              </div>
+
+              <!-- Mobile Quick-Launch Strip (no scrolling required on phones) -->
+              <div class="mt-3.5 flex lg:hidden flex-wrap gap-2">
+                <button onclick="launchMission(false)" class="hud-btn flex-1 cursor-pointer px-4 py-2 rounded-xl font-extrabold text-xs bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950">🚀 LAUNCH 3D</button>
+                <button onclick="launchMission(true);openClassic()" class="hud-btn cursor-pointer px-3.5 py-2 rounded-xl text-xs font-semibold border border-white/20 bg-white/5 text-slate-100">📄 Classic</button>
+              </div>
+
+              <!-- Flagship Spotlight Card (balances desktop left column cleanly) -->
+              <div class="mt-4 rounded-2xl bg-gradient-to-br from-cyan-500/12 via-slate-900/60 to-violet-500/10 border border-cyan-400/30 p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="mono text-[9px] tracking-[0.2em] text-cyan-300 uppercase">⚡ Flagship Shipped Build</span>
+                  <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">v2.3.8 · MIT</span>
+                </div>
+                <div class="mt-1.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold text-white">UniversalCast P2P</div>
+                    <div class="text-[11px] text-slate-300 leading-snug mt-0.5">Encrypted screen mirroring across Android, Windows &amp; Web with live chat, voice mic, phone audio &amp; SHA-256 files.</div>
+                  </div>
+                </div>
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  <button onclick="launchAndDock(0)" class="hud-btn cursor-pointer px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-bold text-[11px]">Try Simulator →</button>
+                  <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener" class="hud-btn px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-[11px] font-semibold text-white">Live Web App ↗</a>
+                </div>
+              </div>
             </div>
-            <span id="mBadge" class="mc-badge mono">MIT · Live</span>
+
+            <!-- Direct Social & Copy Handle Row -->
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
+              <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener" class="hud-btn px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-semibold text-white">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener" class="hud-btn px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-semibold text-sky-200">LinkedIn ↗</a>
+              <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener" class="hud-btn px-3 py-1.5 rounded-xl bg-pink-500/20 border border-pink-400/40 text-xs font-semibold text-pink-200">@26thpank ↗</a>
+              <button id="btnCopyHandleIntro" class="hud-btn cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-[11px] mono text-slate-300">Copy Handle</button>
+            </div>
           </div>
-          <p id="mDesc">Twin radio dishes beaming encrypted AES-256-GCM packets across the valley (Windows, Android
-            &amp; Browser).</p>
-          <div class="mc-actions">
-            <button id="mActionBtn" class="btn-solid-cyan" type="button">⚡ Fire Live Cast Beam</button>
-            <a id="mRepoLink" class="btn-glass" href="https://github.com/pankaj26-cmd/UniversalCast" target="_blank"
-              rel="noopener noreferrer">Repo ↗</a>
-            <a id="mLiveLink" class="btn-glass" href="https://universalcast-p2p.vercel.app" target="_blank"
-              rel="noopener noreferrer">Live App ↗</a>
+
+          <!-- RIGHT: Engineering Pillars, Full Tech Stack & 6 Dockable Projects -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+            <!-- 4 Engineering Pillars -->
+            <div>
+              <div class="mono text-[10px] tracking-[0.25em] text-cyan-300 uppercase mb-2">Core Engineering Principles</div>
+              <div class="grid sm:grid-cols-2 gap-2">
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                  <div class="text-xs font-bold text-white">🔒 Privacy-First</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">AES-256-GCM, ECDH P-256, SHA-256 &amp; local SQLite storage.</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                  <div class="text-xs font-bold text-white">💸 ₹0 Architecture</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">WebRTC P2P, Cloudflare Durable Objects &amp; Vercel Hobby.</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                  <div class="text-xs font-bold text-white">📱 Cross-Platform</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Native Kotlin/Compose, C#/.NET 10 Avalonia &amp; Web.</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3">
+                  <div class="text-xs font-bold text-white">⚖️ Verified Ownership</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">All 11 GitHub repos carry © 2026 Pankaj Yadav notices.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full 4-Domain Tech Stack -->
+            <div>
+              <div class="mono text-[10px] tracking-[0.25em] text-violet-300 uppercase mb-2">Tech Stack</div>
+              <div class="grid sm:grid-cols-2 gap-2 text-[10px] mono">
+                <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2">
+                  <div class="text-emerald-300 font-bold mb-1">ANDROID NATIVE</div>
+                  <div class="text-slate-300 leading-relaxed">Kotlin · Jetpack Compose · Material 3 · MediaProjection · MediaSession · WebRTC · DreamService</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2">
+                  <div class="text-cyan-300 font-bold mb-1">WINDOWS DESKTOP</div>
+                  <div class="text-slate-300 leading-relaxed">C# · .NET 10 · Avalonia UI · Win32 Interop · SQLite · Single-File EXE</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2">
+                  <div class="text-sky-300 font-bold mb-1">WEB &amp; ₹0 EDGE</div>
+                  <div class="text-slate-300 leading-relaxed">HTML5 / CSS3 · JS · WebRTC P2P · WebSockets · Cloudflare Workers · Durable Objects · Vercel</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.03] border border-white/10 px-3 py-2">
+                  <div class="text-amber-300 font-bold mb-1">SECURITY &amp; SHIPPING</div>
+                  <div class="text-slate-300 leading-relaxed">AES-256-GCM · ECDH P-256 · SHA-256 · Python · GitHub Releases · In-App Updates</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 Interactive Quick-Dock Satellites -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="mono text-[10px] tracking-[0.25em] text-amber-300 uppercase">Jump Straight Into a Mission (6 Public MIT)</span>
+                <span class="hidden sm:inline mono text-[9px] text-slate-400">Click any project to launch &amp; dock</span>
+              </div>
+              <div id="introMissionGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            </div>
           </div>
-          <div id="mFeedback" class="mono mc-feedback"></div>
         </div>
 
-        <!-- Hint Pill (bottom-right) -->
-        <div class="hud-hint glass-dark mono">
-          Hover any peak for info · Drag / ← → / Scroll to explore
+        <!-- Clean Unified Launch Dock Footer -->
+        <div class="px-5 sm:px-7 py-3.5 border-t border-white/10 bg-black/35 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnLaunch" class="hud-btn cursor-pointer px-5 py-2.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-[0_0_26px_rgba(34,211,238,0.45)]">
+              🚀 LAUNCH 3D STATION
+            </button>
+            <button id="btnIntroClassic" class="hud-btn cursor-pointer px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/20 bg-white/5 text-slate-100">
+              📄 Classic View
+            </button>
+            <button id="btnIntroSound" class="hud-btn cursor-pointer px-3.5 py-2.5 rounded-xl text-xs mono border border-white/20 bg-white/5 text-slate-200">
+              🔇 Audio: OFF
+            </button>
+          </div>
+          <div class="text-[10px] mono text-slate-400">
+            © 2026 Pankaj Yadav · Private repos unlisted · Keys <span class="text-cyan-300">1–6 / W / C / M</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Top HUD -->
+    <header id="hudTop" class="fixed top-0 inset-x-0 z-20 px-2.5 sm:px-4 safe-top pb-2 flex items-center justify-between gap-2 pointer-events-none">
+      <div class="glass rounded-2xl px-3 py-1.5 flex items-center gap-2.5 pointer-events-auto min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400/30 to-violet-500/30 border border-cyan-300/40 flex items-center justify-center text-sm shrink-0">🛰</div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold tracking-wide leading-tight truncate">ORBIT // OS <span class="text-cyan-300 mono text-[10px]">v3</span></div>
+          <div id="hudSector" class="text-[10px] mono text-slate-300 leading-tight truncate">SECTOR: ₹0 CORE · <span id="fpsLabel">60</span> FPS</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 pointer-events-auto flex-wrap justify-end">
+        <button id="btnAboutHud" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-cyan-200 cursor-pointer" title="Open full Commander Dossier / About Me">👤 <span class="hidden sm:inline">About</span></button>
+        <button id="btnClassic" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 cursor-pointer" title="Classic Recruiter View (C)">📄 <span class="hidden sm:inline">Classic</span></button>
+        <button id="btnPilotQuick" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 cursor-pointer hidden md:inline-flex items-center gap-1" title="Generate downloadable Pilot Pass PNG">🪪 Pilot Pass</button>
+        <button id="btnFx" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] mono text-cyan-200 cursor-pointer" title="Cycle FX mode (AUTO / HIGH / LITE)">FX: <span id="fxLabel">AUTO</span></button>
+        <button id="btnTilt" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] mono text-slate-200 cursor-pointer hidden sm:inline-flex items-center gap-1" title="Enable mobile gyro tilt parallax">📱 <span id="tiltLabel">Tilt</span></button>
+        <button id="btnAch" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] mono text-amber-300 cursor-pointer">🏆 <span id="achCount">0/12</span></button>
+        <button id="btnSound" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] mono text-slate-200 cursor-pointer" title="Toggle spatial audio (M)">🔇 <span class="hidden sm:inline">SFX</span></button>
+        <button id="btnDrawer" class="hud-btn glass rounded-xl px-2.5 py-1.5 text-[11px] font-semibold text-cyan-200 cursor-pointer">⌘ <span class="hidden sm:inline">Console</span></button>
+      </div>
+    </header>
+
+    <!-- Guided 3-Step First Flight Tour Card -->
+    <div id="tourCard" class="fixed top-20 left-1/2 -translate-x-1/2 z-[35] hidden w-[92%] max-w-sm glass rounded-2xl p-3.5 border-cyan-300/45 shadow-[0_0_30px_rgba(34,211,238,0.22)]">
+      <div class="flex items-center justify-between gap-2">
+        <span id="tourStepTag" class="mono text-[10px] tracking-widest text-cyan-300">FIRST FLIGHT · 1/3</span>
+        <button id="tourSkip" class="text-[10px] mono text-slate-400 hover:text-white cursor-pointer">Skip ✕</button>
+      </div>
+      <div id="tourTitle" class="text-sm font-bold mt-1">Orbit the ₹0 Core</div>
+      <p id="tourBody" class="text-xs text-slate-300 mt-0.5 leading-relaxed">Drag anywhere to rotate, pinch or scroll to zoom, and double-tap empty space to recenter.</p>
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <span class="mono text-[9px] text-slate-400">Tip: Press keys 1–6, W, C, M</span>
+        <button id="tourNext" class="hud-btn cursor-pointer px-3 py-1 rounded-lg bg-cyan-400 text-slate-950 font-bold text-[11px]">Next →</button>
+      </div>
+    </div>
+
+    <!-- Live Clickable Orbital Mini-Map Radar -->
+    <div id="radarWrap" class="fixed right-3 bottom-24 z-20 glass rounded-2xl p-1.5 flex flex-col items-center pointer-events-auto" style="width:122px;height:132px;">
+      <div class="w-full flex items-center justify-between px-1 mb-0.5">
+        <span class="mono text-[9px] tracking-widest text-cyan-300">RADAR</span>
+        <span id="radarZoom" class="mono text-[9px] text-slate-400">1.0x</span>
+      </div>
+      <canvas id="radarCanvas" width="108" height="108" class="w-full h-full cursor-pointer rounded-xl"></canvas>
+    </div>
+
+    <!-- Bottom HUD -->
+    <footer id="hudBottom" class="fixed bottom-0 inset-x-0 z-20 px-2.5 sm:px-4 safe-bot pt-2 flex items-end justify-between gap-2 pointer-events-none">
+      <div id="joyWrap" class="glass rounded-2xl p-2 flex flex-col items-center gap-1 pointer-events-auto shrink-0">
+        <div id="joyBase" class="relative w-14 h-14 rounded-full border border-cyan-400/40 bg-slate-950/60 flex items-center justify-center touch-none cursor-pointer">
+          <div class="w-1 h-1 rounded-full bg-cyan-400/40"></div>
+          <div id="joyKnob" class="absolute w-6 h-6 rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 shadow-[0_0_12px_rgba(34,211,238,0.65)] pointer-events-none"></div>
+        </div>
+        <div class="mono text-[8px] text-slate-400 tracking-widest">STEER</div>
+      </div>
+
+      <div class="flex flex-col items-center gap-1.5 min-w-0 flex-1 pointer-events-auto">
+        <div id="missionPills" class="flex items-center gap-1.5 max-w-full px-1 py-0.5 nice-scroll overflow-x-auto"></div>
+        <div class="flex items-center gap-2">
+          <button id="btnWarp" class="hud-btn cursor-pointer px-4 py-1.5 rounded-full text-[11px] font-bold tracking-wider bg-gradient-to-r from-violet-500 to-cyan-400 text-slate-950 shadow-[0_0_20px_rgba(167,139,250,0.45)]">
+            ⚡ WARP (W)
+          </button>
+          <span class="hidden md:inline text-[10px] mono text-slate-400">Keys 1–6 dock · Pinch/wheel zoom · Double-tap reset</span>
         </div>
       </div>
 
-      <!-- Achievement Toast -->
-      <div id="worldToast" class="world-toast glass-dark hidden" role="status" aria-live="polite"></div>
-    </section>
-
-    <!-- ========== INTERACTIVE WORLD CONTROL DECK ========== -->
-    <section class="world-deck">
-      <div class="container deck-grid">
-        <div class="deck-box">
-          <div class="deck-label-row">
-            <span class="mono deck-label">24-HOUR REAL-TIME SKY</span>
-            <span id="hourReadout" class="mono cyan">21:00</span>
-          </div>
-          <input id="sunSlider" type="range" min="0" max="1439" value="1260" class="sun-slider"
-            aria-label="Time of day" />
-          <div class="chip-row">
-            <button data-hour="auto" class="hr-btn active" type="button">Live Clock</button>
-            <button data-hour="370" class="hr-btn" type="button">Dawn</button>
-            <button data-hour="740" class="hr-btn" type="button">Noon</button>
-            <button data-hour="1080" class="hr-btn" type="button">Sunset</button>
-            <button data-hour="1320" class="hr-btn" type="button">Aurora</button>
-          </div>
+      <div class="glass rounded-2xl px-3 py-2 w-36 sm:w-44 pointer-events-auto shrink-0">
+        <div class="flex items-center justify-between text-[10px] mono">
+          <span class="text-slate-300">₹0 CORE</span>
+          <span id="powerReadout" class="text-cyan-300 font-bold">85%</span>
         </div>
-
-        <div class="deck-box">
-          <span class="mono deck-label">WEATHER VFX</span>
-          <div class="chip-row">
-            <button data-wx="aurora" class="wx-btn active" type="button">🌌 Aurora</button>
-            <button data-wx="clear" class="wx-btn" type="button">✨ Clear</button>
-            <button data-wx="rain" class="wx-btn" type="button">🌧 Rain</button>
-            <button data-wx="storm" class="wx-btn" type="button">⛈ Storm</button>
-          </div>
-        </div>
-
-        <div class="deck-box">
-          <div class="deck-label-row">
-            <span class="mono deck-label">FAST TRAVEL · 5 PROJECT PEAKS</span>
-            <button id="btnCruise" class="mini-action mono" type="button">▶ Cruise</button>
-          </div>
-          <div id="pinButtons" class="chip-row"></div>
-        </div>
+        <input id="powerSlider" type="range" min="20" max="120" value="85" class="w-full accent-cyan-400 cursor-pointer mt-1" aria-label="Reactor power" />
+        <div id="powerStatus" class="text-[9px] mono text-emerald-300 mt-0.5 truncate">NOMINAL · MUTED</div>
       </div>
-    </section>
+    </footer>
 
-    <!-- ========== ABOUT ME & FOCUS TIMER ========== -->
-    <section id="about" class="section container">
-      <div class="about-grid">
-        <div class="about-photo-card">
-          <img src="assets/pankaj.jpg" alt="Pankaj Yadav in the mountains" class="about-portrait" />
-          <div class="about-photo-cap">
-            <strong>Pankaj Yadav</strong>
-            <span class="mono">@pankaj26-cmd · India · GitHub since <span id="statSince">2020</span></span>
+    <!-- Mission Environment Modal -->
+    <section id="missionEnv" class="fixed inset-0 z-40 hidden items-center justify-center p-2.5 sm:p-5 bg-slate-950/70 backdrop-blur-md">
+      <div id="missionCard" class="glass rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto nice-scroll p-4 sm:p-6 relative">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="min-w-0">
+            <div id="mThemeTag" class="mono text-[10px] tracking-[0.25em] text-cyan-300 uppercase">SECTOR 01</div>
+            <h2 id="mTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">Mission</h2>
+            <p id="mSub" class="text-xs text-slate-300 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnCopyDeep" class="hud-btn cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-[11px] mono text-cyan-200">🔗 Deep Link</button>
+            <button id="btnReturnOrbit" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-semibold">← Orbit</button>
           </div>
         </div>
 
-        <div class="about-copy">
-          <span class="eyebrow mono">About The Builder · Profile &amp; Details</span>
-          <h2>I'm Pankaj Yadav — I build tools that stay fast, private, and ₹0 to run forever.</h2>
-          <p class="muted">
-            Every app on this mountain began as a real problem I wanted solved cleanly — screen mirroring without paying
-            for relays, a pure-black AMOLED clock gallery, a shared daily social-media budget, and local privacy tools
-            that never upload your media. I care deeply about crisp interfaces, strong security, and shipping real
-            working software end to end.
-          </p>
+        <div id="mPlayStage" class="mt-4 rounded-2xl border border-white/15 bg-slate-950/85 overflow-hidden relative min-h-[245px]"></div>
 
-          <div class="profile-details-card">
-            <div class="pd-item"><span>Full Name</span><strong>Pankaj Yadav</strong></div>
-            <div class="pd-item"><span>Based In</span><strong>India</strong></div>
-            <div class="pd-item"><span>Role</span><strong>Independent Software Builder</strong></div>
-            <div class="pd-item"><span>GitHub</span><strong><a href="https://github.com/pankaj26-cmd" target="_blank"
-                  rel="noopener noreferrer">@pankaj26-cmd</a> (Since <span id="statSinceDetails">2020</span>)</strong>
-            </div>
-            <div class="pd-item"><span>LinkedIn</span><strong><a
-                  href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank"
-                  rel="noopener noreferrer">pankaj-yadav-26b547235</a></strong></div>
-            <div class="pd-item"><span>Instagram</span><strong><a href="https://www.instagram.com/26thpank/"
-                  target="_blank" rel="noopener noreferrer">@26thpank</a></strong></div>
-            <div class="pd-item"><span>Open Source</span><strong>6 Public MIT · 5 Private Repos</strong></div>
-            <div class="pd-item"><span>Specialties</span><strong>Android · Windows · WebRTC · Edge</strong></div>
+        <p id="mThemeDesc" class="mt-3 text-[11px] mono text-slate-400 italic"></p>
+        <p id="mDesc" class="mt-1.5 text-sm text-slate-200 leading-relaxed"></p>
+
+        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <a id="mRepo" href="#" target="_blank" rel="noopener" class="hud-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 border border-white/25 hover:bg-white/20">GitHub Repo ↗</a>
+            <a id="mLive" href="#" target="_blank" rel="noopener" class="hud-btn hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950">Open Live Site ↗</a>
           </div>
-
-          <div class="pillars-grid">
-            <div class="pillar">
-              <strong>🔒 Privacy-First</strong>
-              <span>AES-256-GCM, ECDH P-256, SHA-256 &amp; local SQLite storage.</span>
-            </div>
-            <div class="pillar">
-              <strong>💸 ₹0 Architecture</strong>
-              <span>WebRTC P2P, Cloudflare Durable Objects &amp; Vercel Hobby.</span>
-            </div>
-            <div class="pillar">
-              <strong>📱 Cross-Platform</strong>
-              <span>Native Kotlin/Compose, C#/.NET Avalonia &amp; Web.</span>
-            </div>
-            <div class="pillar">
-              <strong>⚖️ Verified Ownership</strong>
-              <span>All 11 GitHub repos carry © 2026 Pankaj Yadav notices.</span>
-            </div>
-          </div>
-
-          <div class="about-actions">
-            <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener noreferrer"
-              class="btn-solid-linkedin">Connect on LinkedIn ↗</a>
-            <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener noreferrer"
-              class="btn-solid-instagram">Instagram @26thpank ↗</a>
-            <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer"
-              class="btn-solid-cyan">UniversalCast Live ↗</a>
-            <button id="copyHandleBtn" class="btn-glass" type="button">Copy @pankaj26-cmd</button>
-            <button id="btnPomoToggle" class="btn-glass" type="button">⏱ Focus Timer</button>
+          <div class="flex items-center gap-1.5">
+            <button id="mPrev" class="hud-btn cursor-pointer px-3 py-2 rounded-xl text-xs mono bg-white/5 border border-white/15">◀ Prev</button>
+            <button id="mNext" class="hud-btn cursor-pointer px-3 py-2 rounded-xl text-xs mono bg-white/5 border border-white/15">Next ▶</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== ALL GITHUB PROJECTS GALLERY ========== -->
-    <section id="projects" class="section container">
-      <div class="section-head split-head">
+    <!-- Fullscreen Screensaver Overlay (for MonoClock & Dot Clock) -->
+    <div id="saverOverlay" class="fixed inset-0 z-[80] hidden bg-black flex-col items-center justify-center p-4">
+      <div id="saverSlot" class="w-full h-full flex items-center justify-center"></div>
+      <button id="btnExitSaver" class="hud-btn fixed top-5 right-5 cursor-pointer px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-xs mono text-slate-200 hover:bg-white/20">✕ Exit Screensaver</button>
+    </div>
+
+    <!-- Pilot Pass PNG Generator Modal -->
+    <section id="pilotModal" class="fixed inset-0 z-[65] hidden items-center justify-center p-3 bg-slate-950/80 backdrop-blur-lg">
+      <div class="glass rounded-3xl w-full max-w-lg p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="mono text-[10px] tracking-[0.25em] text-emerald-300">SHAREABLE BADGE GENERATOR</div>
+            <h3 class="text-lg font-extrabold">ORBIT // OS Pilot Pass</h3>
+          </div>
+          <button id="btnClosePilot" class="hud-btn cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 text-xs">✕</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="pilotName" type="text" maxlength="24" placeholder="Enter your name (e.g. Pankaj)" class="flex-1 rounded-xl bg-black/60 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+          <button id="btnRenderPilot" class="hud-btn cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs">Update</button>
+        </div>
+        <canvas id="pilotCanvas" width="760" height="420" class="w-full rounded-2xl border border-cyan-400/30 bg-slate-950"></canvas>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="mono text-[10px] text-slate-400">Rendered 100% locally as PNG · © 2026 @pankaj26-cmd</span>
+          <button id="btnDownloadPilot" class="hud-btn cursor-pointer px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-bold text-xs">⬇ Download PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classic Recruiter View -->
+    <section id="classicOverlay" class="fixed inset-0 z-[55] hidden overflow-y-auto nice-scroll bg-slate-950/94 backdrop-blur-xl">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="flex items-center justify-between gap-3 sticky top-0 z-10 py-3 px-4 -mx-4 sm:mx-0 sm:rounded-2xl glass mb-6">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="assets/pankaj.jpg" alt="Pankaj Yadav" class="w-10 h-10 rounded-full object-cover border border-cyan-400/50 shrink-0" />
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm sm:text-base truncate">Pankaj Yadav <span class="text-cyan-300 font-normal mono text-xs">@pankaj26-cmd</span></div>
+              <div class="text-[10px] mono text-slate-400 truncate">Classic Recruiter View · ₹0 Forever Architecture</div>
+            </div>
+          </div>
+          <button id="btnCloseClassic" class="hud-btn cursor-pointer px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold text-xs shrink-0">← Back to 3D Orbit</button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="md:col-span-2 glass rounded-2xl p-5">
+            <div class="mono text-[10px] tracking-[0.25em] text-cyan-300 uppercase">About</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Independent Developer Building Free, Cross-Platform Tools</h2>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Every project is designed around zero recurring cost (<strong>₹0 forever</strong>), privacy-first local processing, and direct peer-to-peer engineering across Android (Kotlin), Windows (C#), and the Web.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener" class="hud-btn px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-semibold">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener" class="hud-btn px-3.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-semibold text-sky-200">LinkedIn ↗</a>
+              <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener" class="hud-btn px-3.5 py-1.5 rounded-xl bg-pink-500/20 border border-pink-400/40 text-xs font-semibold text-pink-200">Instagram @26thpank ↗</a>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="mono text-[10px] tracking-[0.25em] text-amber-300 uppercase">Registry</div>
+              <div class="mt-2 grid grid-cols-2 gap-2 text-center">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+                  <div class="text-xl font-extrabold text-cyan-300">6</div>
+                  <div class="text-[10px] mono text-slate-400">Public MIT</div>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+                  <div class="text-xl font-extrabold text-amber-300">5</div>
+                  <div class="text-[10px] mono text-slate-400">Private Sealed</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 text-[11px] text-slate-400 mono">Private repositories remain strictly unlisted. © 2026 Pankaj Yadav.</div>
+          </div>
+        </div>
+
+        <h3 class="mono text-xs tracking-[0.25em] text-cyan-300 uppercase mb-3">Public MIT Projects (Click to Dock in 3D)</h3>
+        <div id="classicGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-8"></div>
+
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="mono text-xs tracking-[0.25em] text-emerald-300 uppercase">© 2026 Copyright & License Summary</h3>
+            <span class="text-[10px] mono text-slate-400">Zero Paid Cloud · Direct P2P / Local-First</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-white/15 mono text-[10px] text-slate-400">
+                  <th class="py-2 pr-3">Project</th>
+                  <th class="py-2 pr-3">Stack</th>
+                  <th class="py-2 pr-3">Version</th>
+                  <th class="py-2">License</th>
+                </tr>
+              </thead>
+              <tbody id="classicTableBody" class="divide-y divide-white/10 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Console / Terminal / Achievements Drawer -->
+    <aside id="consoleDrawer" class="fixed top-0 right-0 bottom-0 z-[50] w-full max-w-sm glass translate-x-full transition-transform duration-300 flex flex-col p-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
         <div>
-          <span class="eyebrow mono">GitHub Showcase · Hover Any Card</span>
-          <h2>All Public Projects (<span id="statRepos">6</span>)</h2>
-          <p class="muted">Auto-synced with <code>github.com/pankaj26-cmd</code>. Hover cards for quick summary, click
-            for full specs, downloads &amp; copyright.</p>
+          <div class="mono text-[10px] text-cyan-300 tracking-[0.25em]">COMMAND CONSOLE</div>
+          <div class="text-sm font-bold">ORBIT // OS v3 Terminal</div>
         </div>
-        <input id="projectSearch" class="search-input" type="search" placeholder="Search projects, stack, features..."
-          aria-label="Search projects" />
+        <button id="btnCloseDrawer" class="hud-btn cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 text-xs">✕</button>
       </div>
-
-      <div class="filter-row" role="tablist" aria-label="Filter projects">
-        <button class="filter-chip active" data-filter="all" type="button">All (6)</button>
-        <button class="filter-chip" data-filter="android" type="button">Android</button>
-        <button class="filter-chip" data-filter="windows" type="button">Windows</button>
-        <button class="filter-chip" data-filter="web" type="button">Web &amp; Python</button>
-        <button class="filter-chip" data-filter="live" type="button">Live / Releases</button>
-      </div>
-
-      <div id="projectsGrid" class="projects-grid"></div>
-    </section>
-
-    <!-- ========== TECH STACK ========== -->
-    <section id="stack" class="section container">
-      <div class="section-head">
-        <span class="eyebrow mono">Tech Stack</span>
-        <h2>Built with modern, zero-bloat tools.</h2>
-      </div>
-      <div class="stack-grid">
-        <div class="panel">
-          <h3>Android Native</h3>
-          <div class="tag-cloud"><span>Kotlin</span><span>Jetpack Compose</span><span>Material
-              3</span><span>MediaProjection</span><span>MediaSession</span><span>WebRTC</span><span>DreamService</span>
+      <div class="mt-3 flex-1 overflow-y-auto nice-scroll space-y-4 pr-1">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="btnOpenPilotDrawer" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-semibold">🪪 Pilot Pass PNG</button>
+          <button id="btnReplayTour" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-[11px] mono">🧭 Tour</button>
+          <button id="btnReplayIntro" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-[11px] mono">↺ Intro</button>
+        </div>
+        <div>
+          <div class="mono text-[10px] text-slate-400 uppercase mb-1.5">Dock Immediately (Keys 1–6)</div>
+          <div id="drawerMissions" class="grid grid-cols-1 gap-1.5"></div>
+        </div>
+        <div>
+          <div class="mono text-[10px] text-cyan-300 uppercase mb-1.5">Interactive Terminal</div>
+          <div id="termLog" class="rounded-xl bg-black/60 border border-white/15 p-2.5 h-32 overflow-y-auto nice-scroll mono text-[11px] text-emerald-300 space-y-1"></div>
+          <div class="mt-1.5 flex gap-1.5">
+            <input id="termInput" type="text" placeholder="help, secret, pass, dock monoclock..." class="flex-1 rounded-xl bg-black/60 border border-white/20 px-3 py-1.5 text-xs mono text-white focus:outline-none focus:border-cyan-400" />
+            <button id="termRun" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs">Run</button>
           </div>
+          <div class="text-[9px] mono text-slate-400 mt-1">help · whoami · missions · dock &lt;id&gt; · warp · overdrive · pass · tour · classic · social · secret · clear</div>
         </div>
-        <div class="panel">
-          <h3>Windows Desktop</h3>
-          <div class="tag-cloud"><span>C#</span><span>.NET 10</span><span>Avalonia UI</span><span>Win32
-              Interop</span><span>SQLite</span><span>Single-File EXE</span></div>
-        </div>
-        <div class="panel">
-          <h3>Web &amp; ₹0 Edge</h3>
-          <div class="tag-cloud"><span>HTML5 / CSS3</span><span>JavaScript</span><span>WebRTC
-              P2P</span><span>WebSockets</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>Vercel
-              Hobby</span></div>
-        </div>
-        <div class="panel">
-          <h3>Security &amp; Media</h3>
-          <div class="tag-cloud"><span>AES-256-GCM</span><span>ECDH
-              P-256</span><span>SHA-256</span><span>Python</span><span>GitHub Releases</span><span>In-App Updates</span>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="mono text-[10px] text-amber-300 uppercase">Achievements (<span id="drawerAchCount">0/12</span> · saved)</div>
+            <button id="btnResetAch" class="text-[10px] mono text-slate-400 hover:text-rose-300 cursor-pointer underline">Reset</button>
           </div>
+          <div id="achList" class="grid grid-cols-1 gap-1 text-xs"></div>
+        </div>
+        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-300 space-y-1">
+          <div><a class="text-cyan-300 hover:underline" href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener">GitHub · @pankaj26-cmd ↗</a></div>
+          <div><a class="text-sky-300 hover:underline" href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener">LinkedIn · Pankaj Yadav ↗</a></div>
+          <div><a class="text-pink-300 hover:underline" href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener">Instagram · @26thpank ↗</a></div>
+          <div class="text-[10px] mono text-slate-500 pt-1">© 2026 Pankaj Yadav · Private repos unlisted.</div>
         </div>
       </div>
-    </section>
+    </aside>
 
-    <!-- ========== COPYRIGHT REGISTRY ========== -->
-    <section id="copyright" class="section container">
-      <div class="panel copyright-panel">
-        <div class="section-head">
-          <span class="eyebrow mono">Copyright &amp; Licensing Registry</span>
-          <h2 id="copyright-heading">© 2026 Pankaj Yadav (@pankaj26-cmd)</h2>
-          <p class="muted">
-            Every public repository below is licensed under the <strong>MIT License</strong> with explicit attribution.
-            All 5 private repositories carry proprietary <strong>All Rights Reserved</strong> copyright notices (kept
-            private and off this public page).
-          </p>
-        </div>
-        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="copyright-heading">
-          <table class="license-table">
-            <thead>
-              <tr>
-                <th>Repository</th>
-                <th>Stack</th>
-                <th>Copyright</th>
-                <th>License</th>
-              </tr>
-            </thead>
-            <tbody id="licenseTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Project Detail Modal -->
-  <div id="projectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <button id="modalClose" class="icon-btn modal-close" type="button" aria-label="Close modal">✕</button>
-      <div id="modalBadges" class="chip-row"></div>
-      <h2 id="modalTitle">Project</h2>
-      <p id="modalDesc" class="muted"></p>
-      <div id="modalHighlights" class="modal-highlights"></div>
-      <div id="modalCopyright" class="mono modal-copyright"></div>
-      <div id="modalActions" class="mc-actions"></div>
-    </div>
+    <!-- Toast -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 glass rounded-full px-4 py-1.5 text-xs font-semibold text-amber-200 border-amber-300/40 whitespace-nowrap"></div>
   </div>
 
-  <!-- Optional Focus Timer Floating Widget (Limit Crosses vibe!) -->
-  <div id="pomoWidget" class="pomo-widget glass-dark hidden">
-    <div class="pomo-head">
-      <span class="mono">⏳ FOCUS TIMER</span>
-      <button id="pomoClose" type="button" aria-label="Close timer">✕</button>
-    </div>
-    <div id="pomoTime" class="mono pomo-time">25:00</div>
-    <div class="pomo-btns">
-      <button id="pomoStart" class="btn-solid-cyan" type="button">Start</button>
-      <button id="pomoReset" class="btn-glass" type="button">Reset</button>
-    </div>
-  </div>
+  <script>
+    // ===================== CORE DATA =====================
+    const MISSIONS = [
+      {
+        id: 'universalcast', repoName: 'UniversalCast', name: 'UniversalCast', ver: 'v2.3.8', lang: 'C# / Kotlin / Web',
+        icon: '📡', color: '#22d3ee', orbitR: 155, speed: 0.42, tilt: 0.18, phase: 0.2,
+        themeTag: 'SECTOR 01 · COMMS RELAY', sub: 'Encrypted P2P Screen Mirroring · Chat · Voice · Files',
+        themeDesc: 'Orbital theme: Relay dish linking Earth, Phone & PC with encrypted packet beams.',
+        desc: 'Free cross-platform P2P screen casting across Android, Windows & Web browsers with live chat, voice mic, phone audio capture, configurable seek intervals (3/5/10/15s), and SHA-256 wireless file transfers.',
+        repo: 'https://github.com/pankaj26-cmd/UniversalCast', live: 'https://universalcast-p2p.vercel.app'
+      },
+      {
+        id: 'monoclock', repoName: 'MonoClock', name: 'MonoClock', ver: 'v1.5.1', lang: 'Kotlin · Android',
+        icon: '🕰️', color: '#fbbf24', orbitR: 205, speed: 0.31, tilt: -0.22, phase: 1.35,
+        themeTag: 'SECTOR 02 · TIME CHAMBER', sub: 'Pure-Black AMOLED Clock Gallery (375 Live Faces)',
+        themeDesc: 'Orbital theme: Golden chronograph rings ticking live inside deep zero-G.',
+        desc: 'Pure-black (#000000) AMOLED Android clock gallery packed with 375 live animated faces, Always-On Display screensaver, DreamService, and battery-friendly live wallpaper.',
+        repo: 'https://github.com/pankaj26-cmd/MonoClock', live: ''
+      },
+      {
+        id: 'limit-crosses', repoName: 'limit-crosses', name: 'Limit Crosses', ver: 'v1.0.4', lang: 'Kotlin · Android',
+        icon: '⏳', color: '#34d399', orbitR: 250, speed: 0.24, tilt: 0.28, phase: 2.55,
+        themeTag: 'SECTOR 03 · FOCUS GATE', sub: 'Shared Daily Social Media Time Budget',
+        themeDesc: 'Orbital theme: Emerald boundary shield enforcing calm focus orbits.',
+        desc: 'Digital wellbeing Android app enforcing one shared daily time budget across all social apps so discipline stays effortless without nagging popups.',
+        repo: 'https://github.com/pankaj26-cmd/limit-crosses', live: ''
+      },
+      {
+        id: 'ai-purge-studio', repoName: 'ai-purge-studio', name: 'AI Purge Studio', ver: 'v1.0.0', lang: 'HTML / Python',
+        icon: '🛡️', color: '#a78bfa', orbitR: 295, speed: 0.20, tilt: -0.15, phase: 3.7,
+        themeTag: 'SECTOR 04 · PRISM LAB', sub: '100% Offline C2PA & AI Metadata Scrubber',
+        themeDesc: 'Orbital theme: Violet crystalline prism lab scrubbing hidden tags locally.',
+        desc: '100% local privacy studio that detects and strips C2PA content credentials, IPTC AI tags, XMP & EXIF metadata offline — your photos never leave your device.',
+        repo: 'https://github.com/pankaj26-cmd/ai-purge-studio', live: ''
+      },
+      {
+        id: 'dot-clock', repoName: 'dot-clock', name: 'Dot Clock', ver: 'v1.0', lang: 'Kotlin · Android',
+        icon: '🔴', color: '#fb7185', orbitR: 340, speed: 0.16, tilt: 0.34, phase: 4.9,
+        themeTag: 'SECTOR 05 · DOT OBSERVATORY', sub: 'Monochrome Landscape Clock & Red-Dot Wallpaper',
+        themeDesc: 'Orbital theme: Crisp dot-matrix LED dome with a live pulsing crimson beacon.',
+        desc: 'Bold Nothing-inspired monochrome landscape clock companion and animated red-dot live wallpaper designed for minimal desk setups.',
+        repo: 'https://github.com/pankaj26-cmd/dot-clock', live: ''
+      },
+      {
+        id: 'pankaj-portfolio', repoName: 'pankaj-portfolio', name: 'Pankaj Portfolio', ver: 'v2.6', lang: 'HTML / CSS / JS',
+        icon: '🏛️', color: '#38bdf8', orbitR: 112, speed: 0.56, tilt: -0.32, phase: 5.8,
+        themeTag: 'SECTOR 00 · COMMAND STATION', sub: 'Central Hub · Skills Ring · GitHub Sync · © 2026 Vault',
+        themeDesc: 'Orbital theme: The central command station unifying every mission, skill & copyright record.',
+        desc: 'Personal portfolio hub of Pankaj Yadav featuring GitHub public-repo sync, mobile-responsive layout, and verified © 2026 ownership registry across all public MIT repositories.',
+        repo: 'https://github.com/pankaj26-cmd/pankaj-portfolio', live: 'https://pankaj-portfolio-chi-dusky.vercel.app'
+      }
+    ];
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Pankaj Yadav (@pankaj26-cmd)</strong>
-        <p class="muted">SUMMIT // 24H · Copyright © 2026 Pankaj Yadav. All public repositories licensed under MIT.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#summit">Summit World</a>
-        <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank"
-          rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer">UniversalCast</a>
-        <a href="#top">Top ↑</a>
-      </div>
-    </div>
-  </footer>
+    const SKILLS = [
+      { label: 'Kotlin · Android', lvl: 'Core', col: '#34d399' },
+      { label: 'C# / .NET Windows', lvl: 'Core', col: '#22d3ee' },
+      { label: 'HTML / CSS / JS', lvl: 'Core', col: '#fbbf24' },
+      { label: 'WebRTC P2P / ICE', lvl: 'Systems', col: '#a78bfa' },
+      { label: 'Cloudflare Workers DO', lvl: '₹0 Edge', col: '#38bdf8' },
+      { label: 'GitHub Releases CI', lvl: 'Shipping', col: '#fb7185' }
+    ];
 
-  <script src="app.js?v=2"></script>
+    const ACH_DEFS = [
+      { id: 'launched', label: 'Mission Launched — opened ₹0 Core airlock' },
+      { id: 'docked', label: 'Smooth Docking — completed fly-to lock' },
+      { id: 'warped', label: 'Warp Pilot — engaged hyperdrive jump' },
+      { id: 'overdrive', label: 'Overdrive Engineer — pushed reactor past 105%' },
+      { id: 'packet', label: 'Packet Captain — fired UniversalCast relay beam' },
+      { id: 'purged', label: 'Real Cleaner — stripped metadata in AI Purge Lab' },
+      { id: 'saver', label: 'Desk Display — opened fullscreen clock screensaver' },
+      { id: 'pilotpass', label: 'Licensed Pilot — generated Pilot Pass PNG' },
+      { id: 'classic', label: 'Recruiter Ready — inspected Classic View' },
+      { id: 'explorer', label: 'Sector Explorer — docked at 3+ satellites' },
+      { id: 'all6', label: 'Fleet Commander — docked at all 6 satellites' },
+      { id: 'secret', label: 'Hidden Signal — decoded "secret" in terminal' }
+    ];
+
+    const TOUR_STEPS = [
+      { title: 'Orbit the ₹0 Core', body: 'Drag anywhere to rotate the station, scroll or pinch with 2 fingers to zoom, and double-tap empty space to recenter.' },
+      { title: 'Dock & Play Real Mini-Apps', body: 'Click any satellite, bottom pill, or colored radar blip (or press keys 1–6) to fly in and use its interactive app inside.' },
+      { title: 'Classic View & Pilot Pass', body: 'Tap Classic (C) for a fast recruiter summary, or Pilot Pass to download a shareable PNG badge of your unlocked achievements.' }
+    ];
+
+    // ===================== STATE =====================
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fxMode = reducedMotion ? 'lite' : 'auto'; // 'auto' | 'high' | 'lite'
+    let fxHigh = !reducedMotion;
+    let soundOn = false;
+    let power = 85;
+    let yaw = 0.45, pitch = 0.34, targetYaw = 0.45, targetPitch = 0.34;
+    let zoom = 1.0, targetZoom = 1.0;
+    let warpAmt = 0;
+    let dragActive = false, dragX = 0, dragY = 0, dragMoved = false, lastTapTime = 0;
+    let pinchDist = null;
+    let joyX = 0, joyY = 0;
+    let tiltX = 0, tiltY = 0, tiltEnabled = false;
+    let hoveredIdx = -1;
+    let activeMissionIdx = -1;
+    let docking = false;
+    let liveStats = {};
+    let sceneCleanup = null;
+    let saverCleanup = null;
+    let tourStep = 0;
+    let satScreen = MISSIONS.map(() => ({ x: 0, y: 0, z: 0, r: 16 }));
+    let termLog = ['ORBIT // OS v3.0 kernel ready.', 'Type "help" or try "secret" / "pass".'];
+
+    const ACH_KEY = 'orbit_os_v3_ach';
+    const VIS_KEY = 'orbit_os_v3_vis';
+    const STREAK_KEY = 'orbit_os_v3_streak';
+    const TOUR_KEY = 'orbit_os_v3_tour_done';
+    let unlocked = new Set();
+    let visited = new Set();
+    let focusStreak = 0;
+    try {
+      unlocked = new Set(JSON.parse(localStorage.getItem(ACH_KEY) || '[]'));
+      visited = new Set(JSON.parse(localStorage.getItem(VIS_KEY) || '[]'));
+      focusStreak = Number(localStorage.getItem(STREAK_KEY) || '0') || 0;
+    } catch {}
+
+    // ===================== SPATIAL AUDIO =====================
+    let audioCtx = null, humOsc = null, humGain = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function startReactorHum() {
+      const ctx = ensureAudio();
+      if (!ctx || humOsc) return;
+      humOsc = ctx.createOscillator();
+      const sub = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      humGain = ctx.createGain();
+      humOsc.type = 'sawtooth'; humOsc.frequency.value = 52;
+      sub.type = 'sine'; sub.frequency.value = 34;
+      filter.type = 'lowpass'; filter.frequency.value = 115;
+      humGain.gain.value = 0.0001;
+      humOsc.connect(filter); sub.connect(filter); filter.connect(humGain); humGain.connect(ctx.destination);
+      humOsc.start(); sub.start();
+      updateReactorHum();
+    }
+    function stopReactorHum() { if (humGain && audioCtx) humGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08); }
+    function updateReactorHum() {
+      if (!humGain || !humOsc || !audioCtx) return;
+      const r = (power - 20) / 100;
+      humOsc.frequency.setTargetAtTime(42 + r * 38, audioCtx.currentTime, 0.15);
+      humGain.gain.setTargetAtTime(soundOn ? (0.012 + r * 0.025) : 0.0001, audioCtx.currentTime, 0.18);
+    }
+    function playSpatialTone(freq = 520, dur = 0.14, type = 'sine', pan = 0, vol = 0.065) {
+      if (!soundOn) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
+      osc.connect(gain);
+      if (ctx.createStereoPanner) {
+        const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan));
+        gain.connect(p); p.connect(ctx.destination);
+      } else gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + dur + 0.02);
+    }
+    function playDoorHiss() {
+      if (!soundOn) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const len = Math.floor(ctx.sampleRate * 0.72);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(920, ctx.currentTime); f.frequency.exponentialRampToValueAtTime(280, ctx.currentTime + 0.7);
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.055, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.72);
+      src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+    }
+    function setSound(on) {
+      soundOn = on;
+      document.getElementById('btnSound').innerHTML = soundOn ? '🔊 <span class="hidden sm:inline">SFX</span>' : '🔇 <span class="hidden sm:inline">SFX</span>';
+      document.getElementById('btnIntroSound').textContent = soundOn ? '🔊 Audio: ON' : '🔇 Audio: OFF';
+      if (soundOn) { startReactorHum(); playSpatialTone(660, 0.14, 'triangle', 0, 0.06); }
+      else stopReactorHum();
+      updatePowerLabel();
+    }
+    function triggerShake() {
+      if (reducedMotion) return;
+      const el = document.getElementById('app');
+      el.classList.remove('shaking'); void el.offsetWidth; el.classList.add('shaking');
+    }
+
+    // ===================== TOAST & ACHIEVEMENTS =====================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.opacity = '1'; el.style.transform = 'translate(-50%, 0)';
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translate(-50%, -8px)'; }, 2600);
+    }
+    function persist() {
+      try {
+        localStorage.setItem(ACH_KEY, JSON.stringify([...unlocked]));
+        localStorage.setItem(VIS_KEY, JSON.stringify([...visited]));
+        localStorage.setItem(STREAK_KEY, String(focusStreak));
+      } catch {}
+    }
+    function unlock(id) {
+      if (unlocked.has(id)) return;
+      unlocked.add(id); persist();
+      const def = ACH_DEFS.find(a => a.id === id);
+      if (def) showToast('🏆 ' + def.label);
+      playSpatialTone(784, 0.18, 'triangle', 0.25, 0.08);
+      renderAchUI();
+    }
+    function renderAchUI() {
+      const txt = `${unlocked.size}/${ACH_DEFS.length}`;
+      document.getElementById('achCount').textContent = txt;
+      document.getElementById('drawerAchCount').textContent = txt;
+      document.getElementById('achList').innerHTML = ACH_DEFS.map(a => {
+        const done = unlocked.has(a.id);
+        return `<div class="rounded-lg px-2.5 py-1.5 border ${done ? 'border-amber-300/40 bg-amber-400/10 text-amber-200' : 'border-white/10 bg-white/5 text-slate-400'}">${done ? '✅' : '🔒'} ${a.label}</div>`;
+      }).join('');
+    }
+
+    // ===================== GUIDED 3-STEP TOUR =====================
+    function showTour(step = 0) {
+      tourStep = step;
+      const card = document.getElementById('tourCard');
+      if (step >= TOUR_STEPS.length) {
+        card.classList.add('hidden');
+        try { localStorage.setItem(TOUR_KEY, '1'); } catch {}
+        return;
+      }
+      const s = TOUR_STEPS[step];
+      document.getElementById('tourStepTag').textContent = `FIRST FLIGHT · ${step + 1}/${TOUR_STEPS.length}`;
+      document.getElementById('tourTitle').textContent = s.title;
+      document.getElementById('tourBody').textContent = s.body;
+      document.getElementById('tourNext').textContent = step === TOUR_STEPS.length - 1 ? 'Got It ✓' : 'Next →';
+      card.classList.remove('hidden');
+    }
+
+    // ===================== FULLSCREEN SCREENSAVER =====================
+    function openScreensaver(kind, colorOpt) {
+      const ov = document.getElementById('saverOverlay');
+      const slot = document.getElementById('saverSlot');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+      unlock('saver');
+      if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {});
+      if (saverCleanup) { try { saverCleanup(); } catch {} }
+
+      if (kind === 'mono') {
+        slot.innerHTML = `<canvas id="svCanvas" width="600" height="420" class="w-full max-w-xl h-auto"></canvas>`;
+        const cv = document.getElementById('svCanvas'), c = cv.getContext('2d');
+        const paint = () => {
+          const n = new Date(), p = v => String(v).padStart(2, '0');
+          c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, cv.height);
+          c.fillStyle = '#fff'; c.font = 'bold 116px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText(`${p(n.getHours())}:${p(n.getMinutes())}`, 300, 185);
+          c.fillStyle = '#fbbf24'; c.font = '28px monospace';
+          c.fillText(`${p(n.getSeconds())} SEC · ${n.toDateString().toUpperCase()}`, 300, 275);
+        };
+        paint(); const iv = setInterval(paint, 500);
+        saverCleanup = () => clearInterval(iv);
+      } else {
+        slot.innerHTML = `<canvas id="svDots" width="680" height="220" class="w-full max-w-3xl h-auto"></canvas>`;
+        const cv = document.getElementById('svDots'), c = cv.getContext('2d');
+        const draw = () => drawDotMatrix(c, cv.width, cv.height, colorOpt || '#fb7185', 18, 66);
+        draw(); const iv = setInterval(draw, 500);
+        saverCleanup = () => clearInterval(iv);
+      }
+    }
+    function closeScreensaver() {
+      const ov = document.getElementById('saverOverlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+      if (saverCleanup) { try { saverCleanup(); } catch {} saverCleanup = null; }
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    }
+
+    const DOT_FONT = {
+      '0':['111','101','101','101','111'], '1':['010','110','010','010','111'], '2':['111','001','111','100','111'],
+      '3':['111','001','111','001','111'], '4':['101','101','111','001','001'], '5':['111','100','111','001','111'],
+      '6':['111','100','111','101','111'], '7':['111','001','001','010','010'], '8':['111','101','111','101','111'],
+      '9':['111','101','111','001','111'], ':':['0','1','0','1','0']
+    };
+    function drawDotMatrix(c, w, h, dotCol, step, startY) {
+      const n = new Date(), p = v => String(v).padStart(2, '0');
+      const str = `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+      c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+      const totalCols = [...str].reduce((acc, ch) => acc + DOT_FONT[ch][0].length + 1.35, -1.35);
+      let x = (w - totalCols * step) / 2;
+      for (const ch of str) {
+        const g = DOT_FONT[ch], cols = g[0].length;
+        for (let r = 0; r < g.length; r++) {
+          for (let k = 0; k < cols; k++) {
+            const on = g[r][k] === '1';
+            c.fillStyle = on ? (ch === ':' && n.getSeconds() % 2 === 0 ? '#1e293b' : (ch === ':' ? dotCol : '#f8fafc')) : 'rgba(255,255,255,0.06)';
+            c.beginPath(); c.arc(x + k * step, startY + r * step, on ? step * 0.35 : step * 0.2, 0, Math.PI * 2); c.fill();
+          }
+        }
+        x += (cols + 1.35) * step;
+      }
+      c.fillStyle = dotCol; c.shadowBlur = 14; c.shadowColor = dotCol;
+      c.beginPath(); c.arc(w - 28, 24, 6, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+    }
+
+    // ===================== BINARY METADATA INSPECTOR (LOCAL ONLY) =====================
+    function detectImageMarkers(buf, mime) {
+      const bytes = new Uint8Array(buf);
+      const found = [];
+      const text = new TextDecoder('latin1').decode(bytes.subarray(0, Math.min(bytes.length, 262144)));
+      if (mime === 'image/jpeg' && bytes[0] === 0xFF && bytes[1] === 0xD8) {
+        let i = 2;
+        while (i + 3 < bytes.length && bytes[i] === 0xFF) {
+          const marker = bytes[i + 1];
+          if (marker === 0xDA || marker === 0xD9) break;
+          const len = (bytes[i + 2] << 8) | bytes[i + 3];
+          if (marker === 0xE1) found.push('JPEG APP1 (EXIF / XMP Header)');
+          else if (marker === 0xED) found.push('JPEG APP13 (IPTC / Photoshop)');
+          else if (marker === 0xEB) found.push('JPEG APP11 (JUMBF / C2PA Container)');
+          else if (marker === 0xFE) found.push('JPEG COM (Embedded Comment)');
+          i += 2 + Math.max(2, len);
+        }
+      } else if (mime === 'image/png' && bytes.length > 8) {
+        let i = 8;
+        while (i + 8 <= bytes.length) {
+          const len = ((bytes[i] << 24) >>> 0) + (bytes[i + 1] << 16) + (bytes[i + 2] << 8) + bytes[i + 3];
+          const type = String.fromCharCode(bytes[i + 4], bytes[i + 5], bytes[i + 6], bytes[i + 7]);
+          if (['tEXt', 'iTXt', 'zTXt'].includes(type)) found.push(`PNG ${type} Text Chunk`);
+          if (type === 'eXIf') found.push('PNG eXIf Metadata Chunk');
+          if (type === 'caBX') found.push('PNG caBX (C2PA Credentials)');
+          if (type === 'IEND') break;
+          i += 12 + len;
+        }
+      }
+      if (/c2pa|jumbf|trainedAlgorithmicMedia/i.test(text) && !found.some(f => f.includes('C2PA'))) found.push('C2PA / AI Provenance Signature');
+      if (/Software|Photoshop|Midjourney|Stable Diffusion|Parameters/i.test(text)) found.push('Generator / Software Tag String');
+      return [...new Set(found)];
+    }
+
+    // ===================== PILOT PASS PNG GENERATOR =====================
+    function getPilotRank() {
+      const n = unlocked.size;
+      if (n >= 10) return 'FLEET LEGEND';
+      if (n >= 7) return 'COMMANDER';
+      if (n >= 4) return 'ORBITAL PILOT';
+      return 'CADET EXPLORER';
+    }
+    function renderPilotPass() {
+      const cv = document.getElementById('pilotCanvas');
+      const c = cv.getContext('2d');
+      const w = cv.width, h = cv.height;
+      const name = (document.getElementById('pilotName').value || 'GUEST EXPLORER').toUpperCase().slice(0, 24);
+      const rank = getPilotRank();
+
+      // Background
+      const bg = c.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#04091a'); bg.addColorStop(0.55, '#07142b'); bg.addColorStop(1, '#0c1030');
+      c.fillStyle = bg; c.fillRect(0, 0, w, h);
+
+      // Subtle glow
+      const glow = c.createRadialGradient(w * 0.82, h * 0.25, 10, w * 0.82, h * 0.25, 250);
+      glow.addColorStop(0, 'rgba(34,211,238,0.28)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = glow; c.fillRect(0, 0, w, h);
+
+      // Grid lines
+      c.strokeStyle = 'rgba(34,211,238,0.08)'; c.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 38) { c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, h); c.stroke(); }
+      for (let gy = 0; gy < h; gy += 38) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
+
+      // Outer border
+      c.strokeStyle = 'rgba(34,211,238,0.65)'; c.lineWidth = 3;
+      c.strokeRect(18, 18, w - 36, h - 36);
+
+      // Header
+      c.fillStyle = '#22d3ee'; c.font = 'bold 14px monospace'; c.textAlign = 'left';
+      c.fillText('ORBIT // OS v3.0 · OFFICIAL STATION PILOT PASS', 42, 60);
+      c.fillStyle = '#94a3b8'; c.font = '12px monospace';
+      c.fillText('₹0 FOREVER ARCHITECTURE · ISSUED ' + new Date().toISOString().slice(0, 10), 42, 82);
+
+      // Portrait emblem
+      const img = document.getElementById('portraitImg');
+      if (img && img.complete && img.naturalWidth > 0) {
+        c.save();
+        c.beginPath(); c.arc(w - 102, 128, 52, 0, Math.PI * 2); c.clip();
+        c.drawImage(img, w - 154, 76, 104, 104);
+        c.restore();
+        c.strokeStyle = '#22d3ee'; c.lineWidth = 3;
+        c.beginPath(); c.arc(w - 102, 128, 54, 0, Math.PI * 2); c.stroke();
+      }
+
+      // Pilot details
+      c.fillStyle = '#64748b'; c.font = '12px monospace'; c.fillText('PILOT CALLSIGN', 42, 138);
+      c.fillStyle = '#ffffff'; c.font = 'bold 34px sans-serif'; c.fillText(name, 42, 176);
+
+      c.fillStyle = '#fbbf24'; c.font = 'bold 16px monospace';
+      c.fillText(`RANK: ${rank}`, 42, 212);
+
+      // Stats pills
+      const stats = [
+        { k: 'ACHIEVEMENTS', v: `${unlocked.size}/${ACH_DEFS.length}`, col: '#fbbf24' },
+        { k: 'SECTORS DOCKED', v: `${visited.size}/6`, col: '#22d3ee' },
+        { k: 'FOCUS STREAK', v: `${focusStreak}`, col: '#34d399' }
+      ];
+      stats.forEach((s, i) => {
+        const bx = 42 + i * 218;
+        c.fillStyle = 'rgba(255,255,255,0.06)';
+        c.strokeStyle = s.col + '88'; c.lineWidth = 1.5;
+        c.fillRect(bx, 246, 200, 74); c.strokeRect(bx, 246, 200, 74);
+        c.fillStyle = '#94a3b8'; c.font = '11px monospace'; c.fillText(s.k, bx + 14, 272);
+        c.fillStyle = s.col; c.font = 'bold 26px monospace'; c.fillText(s.v, bx + 14, 305);
+      });
+
+      // Footer
+      c.fillStyle = '#cbd5e1'; c.font = '13px monospace';
+      c.fillText('HOST STATION: © 2026 PANKAJ YADAV (@pankaj26-cmd)', 42, 368);
+      c.fillStyle = '#22d3ee'; c.font = '12px monospace';
+      c.fillText('github.com/pankaj26-cmd · pankaj-portfolio-chi-dusky.vercel.app', 42, 388);
+    }
+    function openPilotModal() {
+      const m = document.getElementById('pilotModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      renderPilotPass();
+    }
+    function closePilotModal() {
+      const m = document.getElementById('pilotModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // ===================== UNIQUE PLAYABLE SCENES PER SATELLITE =====================
+    function clearScene() { if (sceneCleanup) { try { sceneCleanup(); } catch {} sceneCleanup = null; } }
+    function genRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = ''; for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function renderPlayableStage(m) {
+      clearScene();
+      const stage = document.getElementById('mPlayStage');
+
+      if (m.id === 'universalcast') {
+        let roomCode = genRoomCode();
+        stage.innerHTML = `
+          <div class="relative p-3 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="mono text-[10px] text-cyan-300">LIVE P2P RELAY SIMULATOR · CLICK NODES OR LAUNCH REAL ROOM</div>
+              <div class="mono text-[10px] text-emerald-300">Packets: <span id="ucCount">0</span> · DTLS-SRTP + SHA-256</div>
+            </div>
+            <canvas id="ucCanvas" class="w-full h-40 rounded-xl bg-slate-950 border border-cyan-400/20 cursor-pointer"></canvas>
+            <div class="flex flex-wrap gap-2 items-center justify-between pt-1">
+              <div class="flex flex-wrap gap-1.5">
+                <button id="ucFire" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs">⚡ Fire Packet</button>
+                <a id="ucRoomLink" href="https://universalcast-p2p.vercel.app/?room=${roomCode}" target="_blank" rel="noopener" class="hud-btn px-3 py-1.5 rounded-xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 font-semibold text-xs mono">Launch Room ${roomCode} ↗</a>
+                <button id="ucNewRoom" class="hud-btn cursor-pointer px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] mono">↻ New Code</button>
+              </div>
+              <span id="ucStatus" class="mono text-[10px] text-slate-400">Ready — click any node on canvas.</span>
+            </div>
+          </div>`;
+        const cv = document.getElementById('ucCanvas'), c = cv.getContext('2d');
+        const nodes = [
+          { label: 'Android', icon: '📱', x: 0.16, y: 0.56, col: '#22d3ee' },
+          { label: 'Earth / Relay', icon: '🌍', x: 0.50, y: 0.36, col: '#34d399' },
+          { label: 'PC / Browser', icon: '💻', x: 0.84, y: 0.56, col: '#a78bfa' }
+        ];
+        const packets = []; let count = 0;
+        function spawn(a = 0, b = 2) {
+          count++; document.getElementById('ucCount').textContent = String(count);
+          packets.push({ a, b, t: 0, speed: 0.024 + Math.random() * 0.01 });
+          document.getElementById('ucStatus').textContent = `Frame #${count}: ${nodes[a].label} → ${nodes[b].label}`;
+          playSpatialTone(640 + Math.min(400, count * 16), 0.09, 'sine', b === 2 ? 0.6 : -0.6, 0.05);
+          unlock('packet');
+        }
+        document.getElementById('ucFire').onclick = () => { spawn(0, 1); setTimeout(() => spawn(1, 2), 240); };
+        document.getElementById('ucNewRoom').onclick = () => {
+          roomCode = genRoomCode();
+          const a = document.getElementById('ucRoomLink');
+          a.href = `https://universalcast-p2p.vercel.app/?room=${roomCode}`;
+          a.textContent = `Launch Room ${roomCode} ↗`;
+          showToast(`Generated room code: ${roomCode}`);
+        };
+        cv.onclick = (e) => {
+          const rect = cv.getBoundingClientRect(), rx = (e.clientX - rect.left) / rect.width;
+          if (rx < 0.38) spawn(0, 2); else if (rx > 0.62) spawn(2, 0); else { spawn(1, 0); spawn(1, 2); }
+        };
+        let raf = 0;
+        function loop() {
+          const w = cv.width = cv.clientWidth * Math.min(2, window.devicePixelRatio || 1);
+          const h = cv.height = cv.clientHeight * Math.min(2, window.devicePixelRatio || 1);
+          c.clearRect(0, 0, w, h);
+          c.strokeStyle = 'rgba(34,211,238,0.08)'; c.lineWidth = 1;
+          for (let gx = 0; gx < w; gx += 36) { c.beginPath(); c.moveTo(gx, 0); c.lineTo(gx, h); c.stroke(); }
+          for (let gy = 0; gy < h; gy += 36) { c.beginPath(); c.moveTo(0, gy); c.lineTo(w, gy); c.stroke(); }
+          [[0,1],[1,2],[0,2]].forEach(([i,j]) => {
+            c.strokeStyle = 'rgba(148,210,255,0.28)'; c.setLineDash([6, 6]);
+            c.beginPath(); c.moveTo(nodes[i].x * w, nodes[i].y * h); c.lineTo(nodes[j].x * w, nodes[j].y * h); c.stroke();
+          });
+          c.setLineDash([]);
+          for (let i = packets.length - 1; i >= 0; i--) {
+            const p = packets[i]; p.t += p.speed;
+            if (p.t >= 1) { packets.splice(i, 1); continue; }
+            const x = (nodes[p.a].x + (nodes[p.b].x - nodes[p.a].x) * p.t) * w;
+            const y = (nodes[p.a].y + (nodes[p.b].y - nodes[p.a].y) * p.t) * h - Math.sin(p.t * Math.PI) * h * 0.14;
+            c.fillStyle = '#22d3ee'; c.shadowBlur = 14; c.shadowColor = '#22d3ee';
+            c.beginPath(); c.arc(x, y, 5.5, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+          }
+          nodes.forEach(n => {
+            const nx = n.x * w, ny = n.y * h;
+            c.fillStyle = 'rgba(8,13,28,0.92)'; c.strokeStyle = n.col; c.lineWidth = 2.5;
+            c.beginPath(); c.arc(nx, ny, 24, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.font = '20px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n.icon, nx, ny);
+            c.font = '11px monospace'; c.fillStyle = '#cbd5e1'; c.fillText(n.label, nx, ny + 36);
+          });
+          raf = requestAnimationFrame(loop);
+        }
+        loop(); sceneCleanup = () => cancelAnimationFrame(raf);
+        return;
+      }
+
+      if (m.id === 'monoclock') {
+        let mode = 'analog';
+        stage.innerHTML = `
+          <div class="p-4 flex flex-col items-center justify-center bg-black min-h-[245px]">
+            <div class="mono text-[10px] text-amber-300 tracking-[0.2em] mb-2">PURE-BLACK #000000 AMOLED LIVE CHAMBER</div>
+            <canvas id="mcCanvas" width="220" height="170" class="rounded-xl"></canvas>
+            <div class="mt-2.5 flex gap-2 flex-wrap justify-center">
+              <button data-mf="analog" class="mf hud-btn cursor-pointer px-3 py-1 rounded-lg text-xs mono bg-amber-400 text-slate-950 font-bold">Analog</button>
+              <button data-mf="digital" class="mf hud-btn cursor-pointer px-3 py-1 rounded-lg text-xs mono bg-white/10 text-white">Digital</button>
+              <button data-mf="ring" class="mf hud-btn cursor-pointer px-3 py-1 rounded-lg text-xs mono bg-white/10 text-white">Zero-G Ring</button>
+              <button id="mcSaver" class="hud-btn cursor-pointer px-3 py-1 rounded-lg text-xs mono bg-cyan-400/20 border border-cyan-400/40 text-cyan-200">⛶ Screensaver</button>
+            </div>
+          </div>`;
+        const cv = document.getElementById('mcCanvas'), c = cv.getContext('2d');
+        stage.querySelectorAll('.mf').forEach(b => b.onclick = () => {
+          mode = b.dataset.mf;
+          stage.querySelectorAll('.mf').forEach(x => x.className = 'mf hud-btn cursor-pointer px-3 py-1 rounded-lg text-xs mono ' + (x === b ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/10 text-white'));
+          playSpatialTone(700, 0.08, 'sine', 0, 0.04); tick();
+        });
+        document.getElementById('mcSaver').onclick = () => openScreensaver('mono');
+        function tick() {
+          const now = new Date(), hh = now.getHours(), mm = now.getMinutes(), ss = now.getSeconds();
+          c.fillStyle = '#000'; c.fillRect(0, 0, cv.width, cv.height);
+          const cx = 110, cy = 85;
+          if (mode === 'analog') {
+            c.strokeStyle = 'rgba(251,191,36,0.35)'; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 66, 0, Math.PI * 2); c.stroke();
+            for (let i = 0; i < 12; i++) {
+              const a = (i / 12) * Math.PI * 2;
+              c.strokeStyle = i % 3 === 0 ? '#fbbf24' : 'rgba(255,255,255,0.3)';
+              c.beginPath(); c.moveTo(cx + Math.cos(a) * 56, cy + Math.sin(a) * 56); c.lineTo(cx + Math.cos(a) * 63, cy + Math.sin(a) * 63); c.stroke();
+            }
+            const ha = ((hh % 12) + mm / 60) / 12 * Math.PI * 2 - Math.PI / 2;
+            const ma = (mm + ss / 60) / 60 * Math.PI * 2 - Math.PI / 2;
+            const sa = ss / 60 * Math.PI * 2 - Math.PI / 2;
+            c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(ha) * 34, cy + Math.sin(ha) * 34); c.stroke();
+            c.strokeStyle = '#fbbf24'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(ma) * 48, cy + Math.sin(ma) * 48); c.stroke();
+            c.strokeStyle = '#fb7185'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(sa) * 55, cy + Math.sin(sa) * 55); c.stroke();
+            c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(cx, cy, 4, 0, Math.PI * 2); c.fill();
+          } else if (mode === 'digital') {
+            const p = n => String(n).padStart(2, '0');
+            c.fillStyle = '#fff'; c.font = 'bold 42px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.fillText(`${p(hh)}:${p(mm)}`, cx, cy - 8);
+            c.fillStyle = '#fbbf24'; c.font = '14px monospace'; c.fillText(`${p(ss)} SEC · AMOLED`, cx, cy + 28);
+          } else {
+            const p = n => String(n).padStart(2, '0');
+            c.strokeStyle = 'rgba(255,255,255,0.12)'; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, 64, 0, Math.PI * 2); c.stroke();
+            c.strokeStyle = '#fbbf24'; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, 64, -Math.PI / 2, -Math.PI / 2 + (ss / 60) * Math.PI * 2); c.stroke();
+            c.strokeStyle = '#22d3ee'; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 50, -Math.PI / 2, -Math.PI / 2 + (mm / 60) * Math.PI * 2); c.stroke();
+            c.fillStyle = '#fff'; c.font = 'bold 20px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.fillText(`${p(hh)}:${p(mm)}:${p(ss)}`, cx, cy);
+          }
+        }
+        tick(); const iv = setInterval(tick, 1000); sceneCleanup = () => clearInterval(iv);
+        return;
+      }
+
+      if (m.id === 'limit-crosses') {
+        let total = 15, rem = 15, running = false, iv = null;
+        stage.innerHTML = `
+          <div class="p-4 flex flex-col sm:flex-row items-center justify-center gap-5 min-h-[245px]">
+            <div class="relative w-36 h-36 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                <circle id="lcRing" cx="60" cy="60" r="52" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div id="lcTime" class="mono text-2xl font-extrabold text-emerald-300">00:15</div>
+                <div id="lcState" class="mono text-[9px] text-slate-400">SHIELD READY</div>
+              </div>
+            </div>
+            <div class="space-y-2.5 text-center sm:text-left">
+              <div class="mono text-[10px] text-emerald-300 tracking-widest">FOCUS SHIELD · STREAK: <span id="lcStreak">${focusStreak}</span> 🔥</div>
+              <div class="flex gap-1.5 justify-center sm:justify-start flex-wrap">
+                <button data-s="15" class="ls hud-btn cursor-pointer px-2.5 py-1 rounded-lg text-[11px] mono bg-emerald-400 text-slate-950 font-bold">15s Demo</button>
+                <button data-s="900" class="ls hud-btn cursor-pointer px-2.5 py-1 rounded-lg text-[11px] mono bg-white/10 text-white">15m</button>
+                <button data-s="1500" class="ls hud-btn cursor-pointer px-2.5 py-1 rounded-lg text-[11px] mono bg-white/10 text-white">25m</button>
+              </div>
+              <div class="flex gap-2 justify-center sm:justify-start">
+                <button id="lcToggle" class="hud-btn cursor-pointer px-4 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs">▶ Start Shield</button>
+                <button id="lcReset" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs">↺ Reset</button>
+              </div>
+              <div class="text-[11px] text-slate-400">Completing a session increments your saved local streak.</div>
+            </div>
+          </div>`;
+        const C = 326.7;
+        const paint = () => {
+          document.getElementById('lcTime').textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+          document.getElementById('lcRing').setAttribute('stroke-dashoffset', String(C * (1 - rem / total)));
+        };
+        const stop = () => { clearInterval(iv); iv = null; running = false; document.getElementById('lcToggle').textContent = '▶ Start Shield'; };
+        stage.querySelectorAll('.ls').forEach(b => b.onclick = () => {
+          stop(); total = Number(b.dataset.s); rem = total; paint(); document.getElementById('lcState').textContent = 'SHIELD READY';
+          stage.querySelectorAll('.ls').forEach(x => x.className = 'ls hud-btn cursor-pointer px-2.5 py-1 rounded-lg text-[11px] mono ' + (x === b ? 'bg-emerald-400 text-slate-950 font-bold' : 'bg-white/10 text-white'));
+        });
+        document.getElementById('lcToggle').onclick = () => {
+          if (running) { stop(); document.getElementById('lcState').textContent = 'PAUSED'; return; }
+          if (rem <= 0) rem = total;
+          running = true; document.getElementById('lcToggle').textContent = '⏸ Pause'; document.getElementById('lcState').textContent = 'SHIELD ACTIVE';
+          playSpatialTone(523, 0.12, 'triangle', 0, 0.05);
+          iv = setInterval(() => {
+            rem = Math.max(0, rem - 1); paint();
+            if (rem === 0) {
+              stop(); focusStreak++; persist();
+              document.getElementById('lcStreak').textContent = String(focusStreak);
+              document.getElementById('lcState').textContent = 'SESSION DONE!';
+              playSpatialTone(880, 0.28, 'triangle', 0, 0.075);
+              showToast(`🔥 Focus Shield complete! Streak: ${focusStreak}`);
+            }
+          }, 1000);
+        };
+        document.getElementById('lcReset').onclick = () => { stop(); rem = total; paint(); document.getElementById('lcState').textContent = 'SHIELD READY'; };
+        sceneCleanup = () => clearInterval(iv);
+        return;
+      }
+
+      if (m.id === 'ai-purge-studio') {
+        stage.innerHTML = `
+          <div class="p-4 space-y-3 min-h-[250px]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="mono text-[10px] text-violet-300">REAL IN-BROWSER IMAGE METADATA CLEANER (canvas.toBlob · 0 BYTES UPLOADED)</div>
+              <span id="apBadge" class="mono text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/30">READY</span>
+            </div>
+            <label id="apDrop" class="block cursor-pointer rounded-2xl border-2 border-dashed border-violet-400/45 bg-violet-500/5 hover:bg-violet-500/10 p-4 text-center transition-colors">
+              <input id="apFile" type="file" accept="image/jpeg,image/png,image/webp,image/*" class="hidden" />
+              <div class="text-sm font-semibold text-violet-100">📂 Drop any real photo here (or click to choose)</div>
+              <div id="apFileInfo" class="text-[11px] mono text-slate-400 mt-0.5">Scans EXIF/XMP/IPTC/C2PA headers locally & re-encodes a clean copy for download.</div>
+            </label>
+            <div id="apTags" class="flex flex-wrap gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="apSample" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-semibold">🧪 Sample Scan</button>
+              <button id="apScrub" class="hud-btn cursor-pointer px-3.5 py-1.5 rounded-xl bg-violet-400 text-slate-950 font-bold text-xs">🧹 Strip & Re-encode</button>
+              <a id="apDownload" class="hud-btn hidden px-3.5 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs" download="clean_image.png">⬇ Download Clean</a>
+            </div>
+          </div>`;
+        let loadedImg = null, loadedName = '', loadedSize = 0, loadedMime = 'image/png', detected = [], cleanUrl = null;
+        const paintTags = (cleaned = false) => {
+          const box = document.getElementById('apTags'), badge = document.getElementById('apBadge');
+          if (!detected.length && !cleaned) { box.innerHTML = `<span class="mono text-[11px] text-slate-400">No file loaded yet. Drop a JPEG/PNG/WebP or tap Sample Scan.</span>`; return; }
+          if (cleaned) {
+            badge.className = 'mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-400/30';
+            badge.textContent = 'METADATA STRIPPED ✓';
+            box.innerHTML = `<span class="mono text-[10px] px-2.5 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/30 text-emerald-200">✓ Pixel-only canvas re-encode complete (all EXIF / XMP / IPTC / C2PA chunks dropped)</span>`;
+          } else {
+            badge.className = 'mono text-[10px] px-2 py-0.5 rounded-full bg-rose-400/15 text-rose-200 border border-rose-400/30';
+            badge.textContent = `${detected.length} MARKER(S) FOUND`;
+            box.innerHTML = detected.map(t => `<span class="mono text-[10px] px-2 py-1 rounded-lg bg-rose-400/10 border border-rose-400/35 text-rose-200">⚠ ${t}</span>`).join('');
+          }
+        };
+        paintTags(false);
+        const handleFile = async (file) => {
+          loadedName = file.name; loadedSize = file.size; loadedMime = file.type || 'image/png';
+          document.getElementById('apDownload').classList.add('hidden');
+          const buf = await file.arrayBuffer();
+          detected = detectImageMarkers(buf, loadedMime);
+          if (!detected.length) detected = ['Clean / Standard Headers (re-encode still strips hidden bytes)'];
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            loadedImg = img;
+            document.getElementById('apFileInfo').textContent = `${file.name} · ${(file.size / 1024).toFixed(1)} KB · ${img.naturalWidth}×${img.naturalHeight}px · Local RAM only`;
+            paintTags(false);
+            URL.revokeObjectURL(url);
+          };
+          img.src = url;
+          playSpatialTone(480, 0.08, 'triangle', 0, 0.04);
+        };
+        document.getElementById('apFile').onchange = (e) => { if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]); };
+        const drop = document.getElementById('apDrop');
+        drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('border-cyan-300'); };
+        drop.ondragleave = () => drop.classList.remove('border-cyan-300');
+        drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('border-cyan-300'); if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); };
+        document.getElementById('apSample').onclick = () => {
+          loadedImg = null; loadedName = 'sample_ai_demo.png'; loadedSize = 2480 * 1024;
+          detected = ['JPEG APP1 (EXIF / XMP Header)', 'C2PA / AI Provenance Signature', 'IPTC DigitalSourceType'];
+          document.getElementById('apFileInfo').textContent = 'Sample loaded (simulated) — drop your own photo for a real cleaned download!';
+          document.getElementById('apDownload').classList.add('hidden');
+          paintTags(false);
+        };
+        document.getElementById('apScrub').onclick = () => {
+          if (!detected.length) { showToast('Drop a photo or click Sample Scan first!'); return; }
+          if (loadedImg) {
+            const outCv = document.createElement('canvas');
+            outCv.width = loadedImg.naturalWidth; outCv.height = loadedImg.naturalHeight;
+            outCv.getContext('2d').drawImage(loadedImg, 0, 0);
+            const targetMime = loadedMime === 'image/jpeg' ? 'image/jpeg' : (loadedMime === 'image/webp' ? 'image/webp' : 'image/png');
+            const ext = targetMime === 'image/jpeg' ? 'jpg' : (targetMime === 'image/webp' ? 'webp' : 'png');
+            outCv.toBlob((blob) => {
+              if (!blob) return;
+              if (cleanUrl) URL.revokeObjectURL(cleanUrl);
+              cleanUrl = URL.createObjectURL(blob);
+              const dl = document.getElementById('apDownload');
+              dl.href = cleanUrl;
+              dl.download = loadedName.replace(/\.[^.]+$/, '') + '_clean.' + ext;
+              dl.textContent = `⬇ Download Clean (${(blob.size / 1024).toFixed(1)} KB)`;
+              dl.classList.remove('hidden');
+              document.getElementById('apFileInfo').textContent = `Cleaned: ${(loadedSize / 1024).toFixed(1)} KB → ${(blob.size / 1024).toFixed(1)} KB (pixel-only ${ext.toUpperCase()})`;
+              paintTags(true);
+              unlock('purged');
+            }, targetMime, 0.94);
+          } else {
+            paintTags(true);
+            unlock('purged');
+          }
+          playSpatialTone(880, 0.16, 'triangle', 0, 0.06);
+        };
+        sceneCleanup = () => { if (cleanUrl) URL.revokeObjectURL(cleanUrl); };
+        return;
+      }
+
+      if (m.id === 'dot-clock') {
+        let dotCol = '#fb7185';
+        stage.innerHTML = `
+          <div class="p-4 flex flex-col items-center justify-center bg-[#060608] min-h-[245px]">
+            <div class="mono text-[10px] text-rose-300 tracking-[0.22em] mb-2">LIVE DOT-MATRIX LED OBSERVATORY</div>
+            <canvas id="dcCanvas" width="380" height="120" class="w-full max-w-md rounded-xl border border-white/10 bg-black"></canvas>
+            <div class="mt-3 flex gap-2 items-center flex-wrap justify-center">
+              <button data-dc="#fb7185" class="dc hud-btn cursor-pointer px-3 py-1 rounded-full text-[11px] mono bg-rose-400 text-slate-950 font-bold">Crimson</button>
+              <button data-dc="#ffffff" class="dc hud-btn cursor-pointer px-3 py-1 rounded-full text-[11px] mono bg-white/15 text-white">Pure White</button>
+              <button data-dc="#22d3ee" class="dc hud-btn cursor-pointer px-3 py-1 rounded-full text-[11px] mono bg-white/15 text-cyan-200">Cyber Cyan</button>
+              <button id="dcSaver" class="hud-btn cursor-pointer px-3 py-1 rounded-full text-[11px] mono bg-cyan-400/20 border border-cyan-400/40 text-cyan-200">⛶ Screensaver</button>
+            </div>
+          </div>`;
+        const cv = document.getElementById('dcCanvas'), c = cv.getContext('2d');
+        stage.querySelectorAll('.dc').forEach(b => b.onclick = () => { dotCol = b.dataset.dc; playSpatialTone(760, 0.07, 'square', 0, 0.03); drawDotMatrix(c, cv.width, cv.height, dotCol, 10, 35); });
+        document.getElementById('dcSaver').onclick = () => openScreensaver('dot', dotCol);
+        drawDotMatrix(c, cv.width, cv.height, dotCol, 10, 35);
+        const iv = setInterval(() => drawDotMatrix(c, cv.width, cv.height, dotCol, 10, 35), 500);
+        sceneCleanup = () => clearInterval(iv);
+        return;
+      }
+
+      // Command Station — © 2026 Vault + Skills + Live GitHub Release Sync + Pilot Pass
+      stage.innerHTML = `
+        <div class="p-4 space-y-3 min-h-[250px]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="mono text-[10px] text-sky-300 tracking-widest">© 2026 VAULT · SKILLS · GITHUB RELEASE SYNC</div>
+              <div class="text-xs text-slate-300">6 Public MIT Repos · 5 Private Sealed (Unlisted)</div>
+            </div>
+            <div class="flex gap-1.5 flex-wrap">
+              <button id="ghSyncBtn" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-sky-400 text-slate-950 font-bold text-xs">🔄 Live Sync</button>
+              <button id="cmdPilotBtn" class="hud-btn cursor-pointer px-3 py-1.5 rounded-xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 font-semibold text-xs">🪪 Pilot Pass PNG</button>
+            </div>
+          </div>
+          <div id="ghSyncStatus" class="mono text-[10px] text-slate-400">Offline snapshot loaded — click Live Sync to pull public stars & latest release tags.</div>
+          <div id="vaultRows" class="grid sm:grid-cols-2 gap-1.5"></div>
+          <div class="pt-2 border-t border-white/10">
+            <div class="mono text-[10px] text-cyan-300 mb-1.5">ENGINEERING STACK CONSTELLATION</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${SKILLS.map(s => `<span class="mono text-[10px] px-2.5 py-1 rounded-full bg-white/5 border" style="border-color:${s.col}66;color:${s.col}">${s.label} · ${s.lvl}</span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      const paintVault = () => {
+        document.getElementById('vaultRows').innerHTML = MISSIONS.map(x => {
+          const st = liveStats[x.repoName];
+          const extra = st ? `${st.tag || x.ver} · ★ ${st.stars}` : `${x.ver} · MIT`;
+          return `<div class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
+            <div class="text-xs font-semibold truncate">${x.icon} ${x.name}</div>
+            <div class="mono text-[10px] text-cyan-300 shrink-0">${extra}</div>
+          </div>`;
+        }).join('');
+      };
+      paintVault();
+      document.getElementById('cmdPilotBtn').onclick = openPilotModal;
+      document.getElementById('ghSyncBtn').onclick = async () => {
+        const status = document.getElementById('ghSyncStatus');
+        status.textContent = 'Syncing public repos & latest release tags from GitHub...';
+        try {
+          const res = await fetch('https://api.github.com/users/pankaj26-cmd/repos?per_page=100');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const repos = await res.json();
+          repos.forEach(r => { if (!r.private) liveStats[r.name] = { stars: r.stargazers_count || 0, tag: '' }; });
+          try {
+            const rel = await fetch('https://api.github.com/repos/pankaj26-cmd/UniversalCast/releases/latest');
+            if (rel.ok) { const rj = await rel.json(); if (liveStats.UniversalCast && rj.tag_name) liveStats.UniversalCast.tag = rj.tag_name; }
+          } catch {}
+          status.textContent = `Synced ${Object.keys(liveStats).length} public repos + latest release live ✓`;
+          status.className = 'mono text-[10px] text-emerald-300';
+          playSpatialTone(784, 0.12, 'triangle', 0, 0.05); paintVault();
+        } catch (err) {
+          status.textContent = `Offline / rate-limited (${err.message}) — staying on verified snapshot.`;
+          status.className = 'mono text-[10px] text-amber-300';
+        }
+      };
+    }
+
+    // ===================== FLY-TO DOCKING & MISSIONS =====================
+    function dockToMission(idx, skipFly = false) {
+      if (docking) return;
+      const m = MISSIONS[idx]; if (!m) return;
+      const pan = satScreen[idx] ? (satScreen[idx].x / window.innerWidth) * 2 - 1 : 0;
+      playSpatialTone(560, 0.16, 'sine', pan, 0.06);
+      if (skipFly || reducedMotion) { openMissionModal(idx); return; }
+
+      docking = true; targetZoom = 1.72; warpAmt = 0.65;
+      const ov = document.getElementById('dockOverlay');
+      ov.style.opacity = '1'; ov.classList.add('dock-active'); ov.classList.remove('dock-locked');
+      document.getElementById('dockStatus').textContent = `DOCKING: ${m.name.toUpperCase()}`;
+
+      let d = 420;
+      const iv = setInterval(() => {
+        d = Math.max(0, d - 70);
+        document.getElementById('dockDist').textContent = d > 0 ? `${d}m` : 'LOCKED';
+        if (d <= 140) ov.classList.add('dock-locked');
+        if (d === 0) {
+          clearInterval(iv); triggerShake(); playSpatialTone(880, 0.14, 'triangle', 0, 0.07);
+          setTimeout(() => {
+            ov.style.opacity = '0'; ov.classList.remove('dock-active', 'dock-locked');
+            docking = false; targetZoom = 1.0; unlock('docked'); openMissionModal(idx);
+          }, 210);
+        }
+      }, 72);
+    }
+
+    function openMissionModal(idx) {
+      activeMissionIdx = idx;
+      const m = MISSIONS[idx];
+      visited.add(m.id); persist();
+      if (visited.size >= 3) unlock('explorer');
+      if (visited.size >= 6) unlock('all6');
+
+      document.getElementById('mThemeTag').textContent = `${m.themeTag} · ${m.ver}`;
+      document.getElementById('mTitle').textContent = `${m.icon} ${m.name}`;
+      document.getElementById('mSub').textContent = `${m.sub} · ${m.lang}`;
+      document.getElementById('mThemeDesc').textContent = m.themeDesc;
+      document.getElementById('mDesc').textContent = m.desc;
+      document.getElementById('mRepo').href = m.repo;
+      const liveBtn = document.getElementById('mLive');
+      if (m.live) { liveBtn.href = m.live; liveBtn.classList.remove('hidden'); } else liveBtn.classList.add('hidden');
+      renderPlayableStage(m);
+      const env = document.getElementById('missionEnv');
+      env.classList.remove('hidden'); env.classList.add('flex');
+    }
+
+    function returnToOrbit() {
+      clearScene(); activeMissionIdx = -1;
+      const env = document.getElementById('missionEnv');
+      env.classList.add('hidden'); env.classList.remove('flex');
+      playSpatialTone(390, 0.1, 'sine', 0, 0.04);
+    }
+
+    // ===================== UI INIT & ACTIONS =====================
+    function updatePowerLabel() {
+      const el = document.getElementById('powerStatus');
+      el.textContent = `${power > 105 ? 'OVERDRIVE' : 'NOMINAL'} · ${soundOn ? 'HUM ACTIVE' : 'MUTED'}`;
+      el.className = `text-[9px] mono mt-0.5 truncate ${power > 105 ? 'text-amber-300' : 'text-emerald-300'}`;
+    }
+    function setPower(v) {
+      power = Math.max(20, Math.min(120, Number(v)));
+      document.getElementById('powerReadout').textContent = `${power}%`;
+      updatePowerLabel(); updateReactorHum();
+      if (power > 105) unlock('overdrive');
+    }
+    function triggerWarp() {
+      warpAmt = 1.0; triggerShake(); playSpatialTone(260, 0.32, 'sawtooth', 0, 0.055); unlock('warped');
+    }
+    function populateUI() {
+      document.getElementById('introMissionGrid').innerHTML = MISSIONS.map((m, i) => `
+        <button onclick="launchAndDock(${i})" class="manifest-item cursor-pointer text-left rounded-xl bg-white/[0.04] border border-white/10 px-2.5 py-2 transition-all">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-sm">${m.icon}</span>
+            <span class="mono text-[9px] text-cyan-300">${m.ver}</span>
+          </div>
+          <div class="text-xs font-bold text-white truncate mt-1">${m.name}</div>
+          <div class="text-[9px] mono text-slate-400 truncate">${m.lang}</div>
+        </button>`).join('');
+      document.getElementById('missionPills').innerHTML = MISSIONS.map((m, i) =>
+        `<button onclick="dockToMission(${i})" class="hud-btn glass shrink-0 cursor-pointer px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1" style="border-color:${m.color}55">${m.icon} <span>${m.name.split(' ')[0]}</span></button>`
+      ).join('');
+      document.getElementById('drawerMissions').innerHTML = MISSIONS.map((m, i) =>
+        `<button onclick="closeDrawer();dockToMission(${i})" class="hud-btn cursor-pointer text-left px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs flex items-center justify-between"><span><span class="mono text-slate-400 mr-1">${i + 1}.</span>${m.icon} ${m.name}</span><span class="mono text-[10px] text-cyan-300">${m.ver} →</span></button>`
+      ).join('');
+      document.getElementById('classicGrid').innerHTML = MISSIONS.map((m, i) => `
+        <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2"><span class="text-xl">${m.icon}</span><span class="mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-cyan-200">${m.ver}</span></div>
+            <h4 class="font-bold text-base mt-2">${m.name}</h4>
+            <div class="text-[10px] mono text-slate-400">${m.lang}</div>
+            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${m.desc}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+            <button onclick="closeClassic();dockToMission(${i})" class="hud-btn cursor-pointer px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-bold">🚀 Dock</button>
+            <a href="${m.repo}" target="_blank" rel="noopener" class="hud-btn px-2.5 py-1 rounded-lg bg-white/10 text-[11px]">GitHub ↗</a>
+            ${m.live ? `<a href="${m.live}" target="_blank" rel="noopener" class="hud-btn px-2.5 py-1 rounded-lg bg-violet-500/25 border border-violet-400/40 text-[11px]">Live ↗</a>` : ''}
+          </div>
+        </div>`).join('');
+      document.getElementById('classicTableBody').innerHTML = MISSIONS.map(m =>
+        `<tr><td class="py-2 pr-3 font-semibold">${m.icon} ${m.name}</td><td class="py-2 pr-3 text-slate-400">${m.lang}</td><td class="py-2 pr-3 mono text-cyan-300">${m.ver}</td><td class="py-2 text-emerald-300 mono">MIT · © 2026</td></tr>`
+      ).join('') + `<tr><td class="py-2 pr-3 font-semibold text-amber-200">🔒 5 Private Repositories</td><td class="py-2 pr-3 text-slate-400">Sealed / Unlisted</td><td class="py-2 pr-3 mono text-slate-500">—</td><td class="py-2 text-amber-300 mono">All Rights Reserved</td></tr>`;
+      renderAchUI(); renderTerm();
+    }
+    function openClassic() { document.getElementById('classicOverlay').classList.remove('hidden'); unlock('classic'); }
+    function closeClassic() { document.getElementById('classicOverlay').classList.add('hidden'); }
+    function openDrawer() { document.getElementById('consoleDrawer').style.transform = 'translateX(0)'; }
+    function closeDrawer() { document.getElementById('consoleDrawer').style.transform = 'translateX(100%)'; }
+    function renderTerm() {
+      const box = document.getElementById('termLog');
+      box.innerHTML = termLog.map(l => `<div>${l.replace(/</g, '&lt;')}</div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function runTerm(raw) {
+      const cmd = (raw || '').trim().toLowerCase(); if (!cmd) return;
+      termLog.push(`> ${raw}`);
+      if (cmd === 'help') termLog.push('help | whoami | missions | dock <id> | warp | overdrive | pass | tour | classic | social | secret | clear');
+      else if (cmd === 'whoami') termLog.push('Pankaj Yadav (@pankaj26-cmd) · Independent Builder · ₹0 Forever');
+      else if (cmd === 'missions') termLog.push(MISSIONS.map(m => m.id).join(' · '));
+      else if (cmd.startsWith('dock ')) {
+        const k = cmd.slice(5).trim();
+        const found = MISSIONS.findIndex(m => m.id.includes(k) || m.name.toLowerCase().includes(k));
+        if (found >= 0) { closeDrawer(); dockToMission(found); termLog.push(`Docking at ${MISSIONS[found].name}...`); }
+        else termLog.push(`Unknown "${k}". Try "missions".`);
+      } else if (cmd === 'warp') { triggerWarp(); termLog.push('Hyperdrive jump engaged!'); }
+      else if (cmd === 'overdrive') { document.getElementById('powerSlider').value = '120'; setPower(120); termLog.push('Reactor set to 120%!'); }
+      else if (cmd === 'pass') { closeDrawer(); openPilotModal(); termLog.push('Pilot Pass generator opened.'); }
+      else if (cmd === 'tour') { closeDrawer(); showTour(0); termLog.push('First Flight tour restarted.'); }
+      else if (cmd === 'classic') { closeDrawer(); openClassic(); termLog.push('Classic View opened.'); }
+      else if (cmd === 'social') termLog.push('GitHub: @pankaj26-cmd | IG: @26thpank | LinkedIn: pankaj-yadav-26b547235');
+      else if (cmd === 'secret') { unlock('secret'); termLog.push('Hidden transmission decoded! © 2026 vault verified.'); }
+      else if (cmd === 'clear') termLog = ['Cleared.'];
+      else termLog.push(`Unknown "${cmd}". Try "help".`);
+      renderTerm();
+    }
+    function launchAndDock(idx) {
+      launchMission(true);
+      setTimeout(() => dockToMission(idx, false), 160);
+    }
+    function launchMission(skipAnim = false) {
+      const layer = document.getElementById('introLayer'), card = document.getElementById('introCard');
+      card.style.opacity = '0'; card.style.transform = 'scale(0.92)';
+      playDoorHiss(); layer.classList.add('doors-open'); unlock('launched');
+      setTimeout(() => {
+        layer.style.display = 'none';
+        try { if (!localStorage.getItem(TOUR_KEY) && !skipAnim) showTour(0); } catch {}
+      }, skipAnim ? 120 : 1150);
+    }
+    function replayIntro() {
+      const layer = document.getElementById('introLayer'), card = document.getElementById('introCard');
+      layer.style.display = 'flex'; layer.classList.remove('doors-open'); card.style.opacity = '1'; card.style.transform = 'scale(1)'; playDoorHiss();
+    }
+
+    // ===================== EVENT WIRING =====================
+    document.getElementById('btnLaunch').onclick = () => launchMission(false);
+    document.getElementById('btnAboutHud').onclick = replayIntro;
+    document.getElementById('btnCopyHandleIntro').onclick = async () => {
+      try { await navigator.clipboard.writeText('@pankaj26-cmd'); showToast('Copied @pankaj26-cmd ✓'); }
+      catch { showToast('Handle: @pankaj26-cmd'); }
+    };
+    document.getElementById('btnIntroClassic').onclick = () => { launchMission(true); openClassic(); };
+    document.getElementById('btnIntroSound').onclick = () => setSound(!soundOn);
+    document.getElementById('btnSound').onclick = () => setSound(!soundOn);
+    document.getElementById('btnClassic').onclick = openClassic;
+    document.getElementById('btnCloseClassic').onclick = closeClassic;
+    document.getElementById('btnPilotQuick').onclick = openPilotModal;
+    document.getElementById('btnOpenPilotDrawer').onclick = () => { closeDrawer(); openPilotModal(); };
+    document.getElementById('btnClosePilot').onclick = closePilotModal;
+    document.getElementById('btnRenderPilot').onclick = renderPilotPass;
+    document.getElementById('btnDownloadPilot').onclick = () => {
+      renderPilotPass();
+      const url = document.getElementById('pilotCanvas').toDataURL('image/png');
+      const a = document.createElement('a'); a.href = url; a.download = 'orbit-os-pilot-pass.png'; a.click();
+      unlock('pilotpass'); showToast('🪪 Pilot Pass PNG downloaded!');
+    };
+    document.getElementById('tourNext').onclick = () => showTour(tourStep + 1);
+    document.getElementById('tourSkip').onclick = () => showTour(TOUR_STEPS.length);
+    document.getElementById('btnReplayTour').onclick = () => { closeDrawer(); showTour(0); };
+    document.getElementById('btnReplayIntro').onclick = () => { closeDrawer(); replayIntro(); };
+    document.getElementById('btnDrawer').onclick = openDrawer;
+    document.getElementById('btnAch').onclick = openDrawer;
+    document.getElementById('btnCloseDrawer').onclick = closeDrawer;
+    document.getElementById('btnWarp').onclick = triggerWarp;
+    document.getElementById('btnReturnOrbit').onclick = returnToOrbit;
+    document.getElementById('btnExitSaver').onclick = closeScreensaver;
+    document.getElementById('powerSlider').oninput = (e) => setPower(e.target.value);
+    document.getElementById('mPrev').onclick = () => openMissionModal((activeMissionIdx + MISSIONS.length - 1) % MISSIONS.length);
+    document.getElementById('mNext').onclick = () => openMissionModal((activeMissionIdx + 1) % MISSIONS.length);
+    document.getElementById('btnCopyDeep').onclick = async () => {
+      const m = MISSIONS[activeMissionIdx]; if (!m) return;
+      const url = `${location.origin}${location.pathname}?mission=${m.id}`;
+      try { await navigator.clipboard.writeText(url); showToast(`🔗 Copied: ?mission=${m.id}`); } catch { showToast(`Link: ?mission=${m.id}`); }
+    };
+    document.getElementById('btnFx').onclick = () => {
+      fxMode = fxMode === 'auto' ? 'high' : (fxMode === 'high' ? 'lite' : 'auto');
+      fxHigh = fxMode !== 'lite';
+      document.getElementById('fxLabel').textContent = fxMode.toUpperCase();
+      showToast(`FX mode: ${fxMode.toUpperCase()}`);
+    };
+    document.getElementById('btnTilt').onclick = async () => {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try { if (await DeviceOrientationEvent.requestPermission() !== 'granted') { showToast('Tilt permission denied'); return; } }
+        catch { showToast('Tilt unavailable'); return; }
+      }
+      tiltEnabled = !tiltEnabled; document.getElementById('tiltLabel').textContent = tiltEnabled ? 'ON' : 'Tilt';
+      showToast(tiltEnabled ? '📱 Tilt parallax ON' : 'Tilt parallax OFF');
+    };
+    window.addEventListener('deviceorientation', (e) => {
+      if (!tiltEnabled) return;
+      tiltX = Math.max(-1, Math.min(1, (e.gamma || 0) / 30));
+      tiltY = Math.max(-1, Math.min(1, ((e.beta ?? 35) - 35) / 35));
+    });
+    document.getElementById('btnResetAch').onclick = () => {
+      unlocked.clear(); visited.clear(); focusStreak = 0; persist(); renderAchUI(); showToast('Progress reset.');
+    };
+    document.getElementById('termRun').onclick = () => { const inp = document.getElementById('termInput'); runTerm(inp.value); inp.value = ''; };
+    document.getElementById('termInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { runTerm(e.target.value); e.target.value = ''; } });
+
+    // Full Keyboard Flight Deck
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'escape') {
+        if (!document.getElementById('saverOverlay').classList.contains('hidden')) closeScreensaver();
+        else if (!document.getElementById('pilotModal').classList.contains('hidden')) closePilotModal();
+        else if (!document.getElementById('classicOverlay').classList.contains('hidden')) closeClassic();
+        else if (activeMissionIdx >= 0) returnToOrbit();
+        else closeDrawer();
+      } else if (k >= '1' && k <= '6') {
+        dockToMission(Number(k) - 1);
+      } else if (k === 'w') triggerWarp();
+      else if (k === 'c') document.getElementById('classicOverlay').classList.contains('hidden') ? openClassic() : closeClassic();
+      else if (k === 'm') setSound(!soundOn);
+      else if (k === 't') showTour(0);
+      else if (e.key === 'ArrowRight' && activeMissionIdx >= 0) openMissionModal((activeMissionIdx + 1) % MISSIONS.length);
+      else if (e.key === 'ArrowLeft' && activeMissionIdx >= 0) openMissionModal((activeMissionIdx + MISSIONS.length - 1) % MISSIONS.length);
+    });
+
+    // Joystick
+    const joyBase = document.getElementById('joyBase'), joyKnob = document.getElementById('joyKnob');
+    let joyDown = false;
+    function setJoy(clientX, clientY) {
+      const r = joyBase.getBoundingClientRect();
+      const dx = clientX - (r.left + r.width / 2), dy = clientY - (r.top + r.height / 2);
+      const max = 20, dist = Math.hypot(dx, dy), clamp = dist > max ? max / dist : 1;
+      joyKnob.style.transform = `translate(${dx * clamp}px, ${dy * clamp}px)`;
+      joyX = (dx * clamp) / max; joyY = (dy * clamp) / max;
+    }
+    joyBase.addEventListener('pointerdown', (e) => { joyDown = true; joyBase.setPointerCapture(e.pointerId); setJoy(e.clientX, e.clientY); });
+    joyBase.addEventListener('pointermove', (e) => { if (joyDown) setJoy(e.clientX, e.clientY); });
+    joyBase.addEventListener('pointerup', () => { joyDown = false; joyX = 0; joyY = 0; joyKnob.style.transform = 'translate(0,0)'; });
+
+    // ===================== 3D ORBITAL CANVAS, PINCH ZOOM & ADAPTIVE FPS =====================
+    const canvas = document.getElementById('spaceCanvas'), ctx = canvas.getContext('2d');
+    const radar = document.getElementById('radarCanvas'), rctx = radar.getContext('2d');
+    const stars = Array.from({ length: 240 }, () => ({
+      x: (Math.random() - 0.5) * 2.4, y: (Math.random() - 0.5) * 2.4,
+      z: Math.random() * 1.9 + 0.15, s: Math.random() * 1.6 + 0.4,
+      c: Math.random() > 0.8 ? '#bae6fd' : (Math.random() > 0.65 ? '#e9d5ff' : '#fff')
+    }));
+    function resize() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize); resize();
+
+    // Pointer + double-tap reset
+    canvas.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      dragActive = true; dragMoved = false; dragX = e.clientX; dragY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (dragActive) {
+        const dx = e.clientX - dragX, dy = e.clientY - dragY;
+        if (Math.hypot(dx, dy) > 4) dragMoved = true;
+        targetYaw += dx * 0.0065; targetPitch = Math.max(-0.85, Math.min(0.85, targetPitch + dy * 0.0055));
+        dragX = e.clientX; dragY = e.clientY;
+      } else {
+        hoveredIdx = -1;
+        for (let i = 0; i < satScreen.length; i++) {
+          const s = satScreen[i];
+          if (Math.hypot(e.clientX - s.x, e.clientY - s.y) <= s.r + 14) { hoveredIdx = i; break; }
+        }
+        canvas.style.cursor = hoveredIdx >= 0 ? 'pointer' : 'grab';
+      }
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (dragActive && !dragMoved) {
+        const hit = satScreen.findIndex(s => Math.hypot(e.clientX - s.x, e.clientY - s.y) <= s.r + 18);
+        if (hit >= 0) dockToMission(hit);
+        else {
+          const now = Date.now();
+          if (now - lastTapTime < 280) { targetYaw = 0.45; targetPitch = 0.34; targetZoom = 1.0; showToast('Camera recentered'); }
+          lastTapTime = now;
+        }
+      }
+      dragActive = false;
+    });
+
+    // Touch drag + two-finger pinch zoom + double tap
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      } else if (e.touches.length === 1) {
+        dragActive = true; dragMoved = false; dragX = e.touches[0].clientX; dragY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && pinchDist !== null) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        targetZoom = Math.max(0.65, Math.min(1.85, targetZoom + (d - pinchDist) * 0.004));
+        pinchDist = d; document.getElementById('radarZoom').textContent = `${targetZoom.toFixed(1)}x`;
+      } else if (e.touches.length === 1 && dragActive) {
+        const dx = e.touches[0].clientX - dragX, dy = e.touches[0].clientY - dragY;
+        if (Math.hypot(dx, dy) > 5) dragMoved = true;
+        targetYaw += dx * 0.0065; targetPitch = Math.max(-0.85, Math.min(0.85, targetPitch + dy * 0.0055));
+        dragX = e.touches[0].clientX; dragY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    canvas.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) pinchDist = null;
+      if (!dragMoved && e.changedTouches.length === 1) {
+        const tx = e.changedTouches[0].clientX, ty = e.changedTouches[0].clientY;
+        const hit = satScreen.findIndex(s => Math.hypot(tx - s.x, ty - s.y) <= s.r + 22);
+        if (hit >= 0) dockToMission(hit);
+        else {
+          const now = Date.now();
+          if (now - lastTapTime < 280) { targetYaw = 0.45; targetPitch = 0.34; targetZoom = 1.0; showToast('Camera recentered'); }
+          lastTapTime = now;
+        }
+      }
+      dragActive = false;
+    }, { passive: true });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      targetZoom = Math.max(0.65, Math.min(1.85, targetZoom - e.deltaY * 0.0008));
+      document.getElementById('radarZoom').textContent = `${targetZoom.toFixed(1)}x`;
+    }, { passive: false });
+
+    const radarPos = MISSIONS.map(() => ({ x: 54, y: 54 }));
+    radar.addEventListener('click', (e) => {
+      const rect = radar.getBoundingClientRect();
+      const rx = ((e.clientX - rect.left) / rect.width) * 108, ry = ((e.clientY - rect.top) / rect.height) * 108;
+      let best = -1, bestD = 16;
+      for (let i = 0; i < radarPos.length; i++) {
+        const d = Math.hypot(rx - radarPos[i].x, ry - radarPos[i].y);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best >= 0) dockToMission(best);
+    });
+
+    function project(x, y, z, w, h) {
+      const cy = Math.cos(yaw + tiltX * 0.2), sy = Math.sin(yaw + tiltX * 0.2);
+      const cp = Math.cos(pitch + tiltY * 0.16), sp = Math.sin(pitch + tiltY * 0.16);
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const fov = (560 - warpAmt * 95) * zoom;
+      const depth = Math.max(120, fov + z2), scale = fov / depth;
+      return { x: w / 2 + x1 * scale, y: h / 2 + y2 * scale, s: scale, z: z2 };
+    }
+
+    let t = 0, frames = 0, fpsLast = performance.now(), lowFpsHits = 0;
+    function frame(now) {
+      frames++;
+      if (now - fpsLast >= 1000) {
+        const fps = Math.round((frames * 1000) / (now - fpsLast));
+        document.getElementById('fpsLabel').textContent = String(fps);
+        if (fxMode === 'auto' && fxHigh && fps < 38) {
+          lowFpsHits++;
+          if (lowFpsHits >= 2) { fxHigh = false; document.getElementById('fxLabel').textContent = 'LITE*'; }
+        } else lowFpsHits = 0;
+        frames = 0; fpsLast = now;
+      }
+
+      const w = window.innerWidth, h = window.innerHeight;
+      const pMul = reducedMotion ? 0.2 : (power / 85);
+      t += 0.012 * pMul;
+      targetYaw += joyX * 0.032 + (dragActive || docking ? 0 : 0.0014 * pMul);
+      targetPitch = Math.max(-0.85, Math.min(0.85, targetPitch + joyY * 0.022));
+      yaw += (targetYaw - yaw) * 0.085; pitch += (targetPitch - pitch) * 0.085;
+      zoom += (targetZoom - zoom) * 0.08; warpAmt *= 0.94;
+
+      ctx.fillStyle = '#020510'; ctx.fillRect(0, 0, w, h);
+      if (fxHigh) {
+        const g1 = ctx.createRadialGradient(w * 0.26, h * 0.28, 10, w * 0.26, h * 0.28, w * 0.5);
+        g1.addColorStop(0, 'rgba(34,211,238,0.14)'); g1.addColorStop(1, 'rgba(2,5,16,0)');
+        ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+        const g2 = ctx.createRadialGradient(w * 0.78, h * 0.72, 10, w * 0.78, h * 0.72, w * 0.52);
+        g2.addColorStop(0, 'rgba(139,92,246,0.16)'); g2.addColorStop(1, 'rgba(2,5,16,0)');
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
+      }
+
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        st.z -= (0.002 + warpAmt * 0.075) * (fxHigh ? 1 : 0.6);
+        if (st.z < 0.08) st.z = 2.0;
+        const px = w / 2 + (st.x / st.z) * w * 0.42, py = h / 2 + (st.y / st.z) * h * 0.42;
+        if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+        if (warpAmt > 0.06) {
+          const pz = st.z + warpAmt * 0.14;
+          ctx.strokeStyle = 'rgba(186,230,253,0.72)'; ctx.lineWidth = st.s * 0.9;
+          ctx.beginPath(); ctx.moveTo(w / 2 + (st.x / pz) * w * 0.42, h / 2 + (st.y / pz) * h * 0.42); ctx.lineTo(px, py); ctx.stroke();
+        } else {
+          ctx.fillStyle = st.c; ctx.globalAlpha = Math.max(0.2, Math.min(1, 1.3 - st.z * 0.55));
+          ctx.beginPath(); ctx.arc(px, py, st.s, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      MISSIONS.forEach((m, idx) => {
+        ctx.strokeStyle = hoveredIdx === idx ? m.color : `${m.color}33`;
+        ctx.lineWidth = hoveredIdx === idx ? 1.8 : 1; ctx.beginPath();
+        for (let s = 0; s <= 72; s++) {
+          const ang = (s / 72) * Math.PI * 2;
+          const pr = project(Math.cos(ang) * m.orbitR, Math.sin(ang + m.phase) * m.orbitR * m.tilt * 0.45, Math.sin(ang) * m.orbitR, w, h);
+          if (s === 0) ctx.moveTo(pr.x, pr.y); else ctx.lineTo(pr.x, pr.y);
+        }
+        ctx.stroke();
+      });
+
+      const drawList = [{ type: 'core', z: project(0, 0, 0, w, h).z, p: project(0, 0, 0, w, h) }];
+      MISSIONS.forEach((m, idx) => {
+        const ang = t * m.speed + m.phase;
+        const ox = Math.cos(ang) * m.orbitR, oz = Math.sin(ang) * m.orbitR, oy = Math.sin(ang + m.phase) * m.orbitR * m.tilt * 0.45;
+        const pr = project(ox, oy, oz, w, h);
+        satScreen[idx] = { x: pr.x, y: pr.y, z: pr.z, r: Math.max(14, 18 * pr.s) };
+        const trailPts = [];
+        for (let k = 1; k <= 8; k++) {
+          const ta = ang - k * 0.08;
+          trailPts.push(project(Math.cos(ta) * m.orbitR, Math.sin(ta + m.phase) * m.orbitR * m.tilt * 0.45, Math.sin(ta) * m.orbitR, w, h));
+        }
+        drawList.push({ type: 'sat', z: pr.z, p: pr, m, idx, trailPts });
+        radarPos[idx] = { x: 54 + ox * (46 / 360), y: 54 + oz * (46 / 360) };
+      });
+      drawList.sort((a, b) => b.z - a.z);
+
+      for (const item of drawList) {
+        if (item.type === 'core') {
+          const { x, y, s } = item.p, cr = (power > 105 ? 46 : 38) * s;
+          const glow = ctx.createRadialGradient(x, y, cr * 0.1, x, y, cr * 2.8);
+          glow.addColorStop(0, power > 105 ? 'rgba(251,191,36,0.92)' : 'rgba(34,211,238,0.86)');
+          glow.addColorStop(0.35, power > 105 ? 'rgba(251,113,133,0.38)' : 'rgba(56,189,248,0.35)');
+          glow.addColorStop(1, 'rgba(2,5,16,0)');
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, cr * 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#071426'; ctx.strokeStyle = power > 105 ? '#fbbf24' : '#22d3ee'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(x, y, cr * 0.78, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(10, Math.round(13 * s))}px monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('₹0', x, y - 4 * s); ctx.font = `${Math.max(7, Math.round(8 * s))}px monospace`; ctx.fillStyle = '#a5f3fc'; ctx.fillText('CORE', x, y + 9 * s);
+        } else {
+          const { p, m, idx, trailPts } = item, isHov = hoveredIdx === idx;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); trailPts.forEach(tp => ctx.lineTo(tp.x, tp.y));
+          ctx.strokeStyle = `${m.color}55`; ctx.lineWidth = isHov ? 3 : 2; ctx.stroke();
+          const rad = Math.max(13, (isHov ? 21 : 16) * p.s);
+          ctx.fillStyle = 'rgba(7,12,26,0.92)'; ctx.strokeStyle = m.color; ctx.lineWidth = isHov ? 3 : 2;
+          if (fxHigh) { ctx.shadowBlur = isHov ? 24 : 12; ctx.shadowColor = m.color; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+          ctx.fillStyle = `${m.color}88`;
+          ctx.fillRect(p.x - rad - 10 * p.s, p.y - 3 * p.s, 9 * p.s, 6 * p.s);
+          ctx.fillRect(p.x + rad + 1 * p.s, p.y - 3 * p.s, 9 * p.s, 6 * p.s);
+          ctx.font = `${Math.max(12, Math.round(14 * p.s))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.icon, p.x, p.y);
+          ctx.font = `${isHov ? 'bold ' : ''}${Math.max(9, Math.round(10 * p.s))}px monospace`; ctx.fillStyle = isHov ? '#fff' : '#cbd5e1'; ctx.fillText(m.name, p.x, p.y + rad + 12);
+        }
+      }
+
+      // Radar
+      rctx.clearRect(0, 0, 108, 108); rctx.fillStyle = 'rgba(2,8,22,0.86)'; rctx.fillRect(0, 0, 108, 108);
+      rctx.strokeStyle = 'rgba(34,211,238,0.18)'; rctx.lineWidth = 1;
+      [18, 34, 48].forEach(rad => { rctx.beginPath(); rctx.arc(54, 54, rad, 0, Math.PI * 2); rctx.stroke(); });
+      const sa = t * 1.4; rctx.strokeStyle = 'rgba(34,211,238,0.45)';
+      rctx.beginPath(); rctx.moveTo(54, 54); rctx.lineTo(54 + Math.cos(sa) * 48, 54 + Math.sin(sa) * 48); rctx.stroke();
+      rctx.fillStyle = power > 105 ? '#fbbf24' : '#22d3ee'; rctx.beginPath(); rctx.arc(54, 54, 3.2, 0, Math.PI * 2); rctx.fill();
+      MISSIONS.forEach((m, i) => { rctx.fillStyle = m.color; rctx.beginPath(); rctx.arc(radarPos[i].x, radarPos[i].y, hoveredIdx === i ? 4.2 : 3.1, 0, Math.PI * 2); rctx.fill(); });
+
+      requestAnimationFrame(frame);
+    }
+
+    populateUI();
+    requestAnimationFrame(frame);
+
+    const deep = new URLSearchParams(location.search).get('mission');
+    if (deep) {
+      const idx = MISSIONS.findIndex(m => m.id === deep.toLowerCase());
+      if (idx >= 0) { launchMission(true); setTimeout(() => dockToMission(idx, false), 220); }
+    }
+  </script>
 </body>
-
 </html>

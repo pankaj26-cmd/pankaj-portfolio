@@ -1,4 +1,4 @@
-{
+﻿{
   "cleanUrls": true,
   "headers": [
     {
@@ -10,9 +10,9 @@
       ]
     },
     {
-      "source": "/(styles.css|app.js)",
+      "source": "/(index.html|styles.css|app.js)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     }
   ]
