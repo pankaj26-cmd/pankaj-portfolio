@@ -320,6 +320,7 @@ code {
   height: 112px;
   border-radius: 28px;
   object-fit: cover;
+  object-position: 62% 38%;
   border: 2px solid var(--border-strong);
 }
 .verified-badge {

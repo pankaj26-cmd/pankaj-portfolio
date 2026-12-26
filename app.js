@@ -255,7 +255,6 @@ async function syncWithGitHub() {
     ]);
     if (userRes.ok) {
       const user = await userRes.json();
-      if (user.avatar_url) $('#profileAvatar').src = user.avatar_url;
       if (user.created_at) $('#statSince').textContent = String(new Date(user.created_at).getFullYear());
     }
     if (reposRes.ok) {
