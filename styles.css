@@ -89,6 +89,19 @@ code {
   text-decoration: none; font-size: 12.5px; font-weight: 700;
 }
 .btn-outline-cyan:hover { background: rgba(0, 229, 255, 0.14); }
+.btn-outline-linkedin {
+  padding: 6px 14px; border-radius: 99px;
+  border: 1px solid rgba(56, 189, 248, 0.65); color: #7DD3FC;
+  text-decoration: none; font-size: 12.5px; font-weight: 700;
+}
+.btn-outline-linkedin:hover { background: rgba(10, 102, 194, 0.28); }
+.btn-solid-linkedin {
+  padding: 8px 14px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.16);
+  background: #0A66C2; color: #FFFFFF;
+  font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.btn-solid-linkedin:hover { filter: brightness(1.12); transform: translateY(-1px); }
 .icon-btn {
   width: 36px; height: 36px; border-radius: 10px;
   border: 1px solid var(--border); background: rgba(255,255,255,0.06);
@@ -393,6 +406,7 @@ code {
 }
 @media (max-width: 720px) {
   .nav-links { display: none; }
+  .btn-outline-linkedin { display: none; }
   .mobile-only { display: grid; }
   .summit-hero { height: 610px; }
   .summit-hud-top { flex-direction: column; align-items: stretch; top: 10px; }
