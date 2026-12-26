@@ -485,6 +485,11 @@ code {
     padding-top: 8px;
   }
 }
+@media (max-width: 1040px) {
+  .nav-links { display: none; }
+  .btn-outline-linkedin, .btn-outline-instagram { display: none; }
+  .mobile-only { display: grid; }
+}
 @media (max-width: 1000px) {
   .deck-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
@@ -496,10 +501,7 @@ code {
 @media (max-width: 720px) {
   .container { width: min(1200px, calc(100% - 24px)); }
   .nav-inner { min-height: 56px; gap: 8px; }
-  .nav-links { display: none; }
-  .btn-outline-linkedin, .btn-outline-instagram { display: none; }
   .profile-details-card { grid-template-columns: 1fr; padding: 13px 14px; }
-  .mobile-only { display: grid; }
   .mobile-menu {
     max-block-size: calc(100dvh - 64px);
     overflow-y: auto;
