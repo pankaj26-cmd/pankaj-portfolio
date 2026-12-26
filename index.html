@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pankaj Yadav (@pankaj26-cmd) — SUMMIT // 24H Living Portfolio</title>
-  <meta name="description" content="Explore SUMMIT // 24H — the living, interactive 24-hour Himalayan portfolio of Pankaj Yadav (@pankaj26-cmd), creator of UniversalCast, MonoClock, Limit Crosses, AI Purge Studio, and Dot Clock." />
+  <meta name="description"
+    content="Explore SUMMIT // 24H — the living, interactive 24-hour Himalayan portfolio of Pankaj Yadav (@pankaj26-cmd), creator of UniversalCast, MonoClock, Limit Crosses, AI Purge Studio, and Dot Clock." />
   <meta property="og:title" content="Pankaj Yadav (@pankaj26-cmd) — SUMMIT // 24H" />
-  <meta property="og:description" content="Interactive 24-hour mountain portfolio featuring live project monuments, hover previews, real-time sky & weather, and © 2026 copyright registry." />
+  <meta property="og:description"
+    content="Interactive 24-hour mountain portfolio featuring live project monuments, hover previews, real-time sky & weather, and © 2026 copyright registry." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://pankaj-portfolio-chi-dusky.vercel.app/assets/pankaj.jpg" />
   <meta name="theme-color" content="#070B16" />
   <meta name="author" content="Pankaj Yadav (pankaj26-cmd)" />
   <meta name="copyright" content="Copyright © 2026 Pankaj Yadav (pankaj26-cmd)" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B16'/%3E%3Cpath d='M8 46 L24 22 L35 36 L44 26 L56 46 Z' fill='%2300E5FF' fill-opacity='0.28' stroke='%2300E5FF' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23FF6B1A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B16'/%3E%3Cpath d='M8 46 L24 22 L35 36 L44 26 L56 46 Z' fill='%2300E5FF' fill-opacity='0.28' stroke='%2300E5FF' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23FF6B1A'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <!-- Floating Sticky Header -->
   <header class="site-header" id="top">
@@ -37,8 +44,10 @@
       <div class="nav-actions">
         <button id="btnSound" class="pill-btn" type="button" title="Toggle Web Audio SFX (M)">🔇 SFX</button>
         <a class="btn-outline-instagram" href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener noreferrer">@26thpank ↗</a>
-        <a class="btn-outline-linkedin" href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a class="btn-outline-cyan" href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn-outline-linkedin" href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank"
+          rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn-outline-cyan" href="https://github.com/pankaj26-cmd" target="_blank"
+          rel="noopener noreferrer">GitHub ↗</a>
         <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -49,7 +58,8 @@
       <a href="#stack">Tech Stack</a>
       <a href="#copyright">Copyrights</a>
       <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener noreferrer">Instagram (@26thpank) ↗</a>
-      <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a>
+      <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener noreferrer">LinkedIn
+        Profile ↗</a>
       <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
     </div>
   </header>
@@ -58,20 +68,6 @@
     <!-- ========== FULL-BLEED LIVING WORLD: SUMMIT // 24H ========== -->
     <section id="summit" class="summit-hero" aria-label="Interactive 24-hour mountain portfolio world">
       <canvas id="summitCanvas" width="1440" height="720"></canvas>
-
-      <!-- Floating Hover Tooltip (appears right beside hovered project monument!) -->
-      <div id="hoverTooltip" class="hover-tooltip hidden" role="tooltip">
-        <div class="ht-top">
-          <span id="htIcon" class="ht-icon">📡</span>
-          <div class="ht-titles">
-            <strong id="htName">UniversalCast</strong>
-            <span id="htMeta" class="mono">v2.3.4 · MIT · C# / Kotlin</span>
-          </div>
-        </div>
-        <p id="htDesc"></p>
-        <div id="htTags" class="ht-tags"></div>
-        <div class="ht-hint mono">Click monument to focus &amp; run live demo →</div>
-      </div>
 
       <!-- Top Overlay HUD -->
       <div class="summit-hud-top container">
@@ -91,7 +87,7 @@
 
       <!-- Active Monument Detail Card (bottom-left) -->
       <div class="summit-hud-bottom container">
-        <div id="monumentCard" class="monument-card glass-dark">
+        <div id="monumentCard" class="monument-card glass-dark hidden">
           <div class="mc-head">
             <div>
               <div id="mTag" class="mono mc-tag">01 · SIGNAL TOWER</div>
@@ -99,11 +95,14 @@
             </div>
             <span id="mBadge" class="mc-badge mono">MIT · Live</span>
           </div>
-          <p id="mDesc">Twin radio dishes beaming encrypted AES-256-GCM packets across the valley (Windows, Android &amp; Browser).</p>
+          <p id="mDesc">Twin radio dishes beaming encrypted AES-256-GCM packets across the valley (Windows, Android
+            &amp; Browser).</p>
           <div class="mc-actions">
             <button id="mActionBtn" class="btn-solid-cyan" type="button">⚡ Fire Live Cast Beam</button>
-            <a id="mRepoLink" class="btn-glass" href="https://github.com/pankaj26-cmd/UniversalCast" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-            <a id="mLiveLink" class="btn-glass" href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+            <a id="mRepoLink" class="btn-glass" href="https://github.com/pankaj26-cmd/UniversalCast" target="_blank"
+              rel="noopener noreferrer">Repo ↗</a>
+            <a id="mLiveLink" class="btn-glass" href="https://universalcast-p2p.vercel.app" target="_blank"
+              rel="noopener noreferrer">Live App ↗</a>
           </div>
           <div id="mFeedback" class="mono mc-feedback"></div>
         </div>
@@ -126,7 +125,8 @@
             <span class="mono deck-label">24-HOUR REAL-TIME SKY</span>
             <span id="hourReadout" class="mono cyan">21:00</span>
           </div>
-          <input id="sunSlider" type="range" min="0" max="1439" value="1260" class="sun-slider" aria-label="Time of day" />
+          <input id="sunSlider" type="range" min="0" max="1439" value="1260" class="sun-slider"
+            aria-label="Time of day" />
           <div class="chip-row">
             <button data-hour="auto" class="hr-btn active" type="button">Live Clock</button>
             <button data-hour="370" class="hr-btn" type="button">Dawn</button>
@@ -221,9 +221,11 @@
         <div>
           <span class="eyebrow mono">GitHub Showcase · Hover Any Card</span>
           <h2>All Public Projects (<span id="statRepos">6</span>)</h2>
-          <p class="muted">Auto-synced with <code>github.com/pankaj26-cmd</code>. Hover cards for quick summary, click for full specs, downloads &amp; copyright.</p>
+          <p class="muted">Auto-synced with <code>github.com/pankaj26-cmd</code>. Hover cards for quick summary, click
+            for full specs, downloads &amp; copyright.</p>
         </div>
-        <input id="projectSearch" class="search-input" type="search" placeholder="Search projects, stack, features..." aria-label="Search projects" />
+        <input id="projectSearch" class="search-input" type="search" placeholder="Search projects, stack, features..."
+          aria-label="Search projects" />
       </div>
 
       <div class="filter-row" role="tablist" aria-label="Filter projects">
@@ -246,19 +248,26 @@
       <div class="stack-grid">
         <div class="panel">
           <h3>Android Native</h3>
-          <div class="tag-cloud"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>MediaProjection</span><span>MediaSession</span><span>WebRTC</span><span>DreamService</span></div>
+          <div class="tag-cloud"><span>Kotlin</span><span>Jetpack Compose</span><span>Material
+              3</span><span>MediaProjection</span><span>MediaSession</span><span>WebRTC</span><span>DreamService</span>
+          </div>
         </div>
         <div class="panel">
           <h3>Windows Desktop</h3>
-          <div class="tag-cloud"><span>C#</span><span>.NET 10</span><span>Avalonia UI</span><span>Win32 Interop</span><span>SQLite</span><span>Single-File EXE</span></div>
+          <div class="tag-cloud"><span>C#</span><span>.NET 10</span><span>Avalonia UI</span><span>Win32
+              Interop</span><span>SQLite</span><span>Single-File EXE</span></div>
         </div>
         <div class="panel">
           <h3>Web &amp; ₹0 Edge</h3>
-          <div class="tag-cloud"><span>HTML5 / CSS3</span><span>JavaScript</span><span>WebRTC P2P</span><span>WebSockets</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>Vercel Hobby</span></div>
+          <div class="tag-cloud"><span>HTML5 / CSS3</span><span>JavaScript</span><span>WebRTC
+              P2P</span><span>WebSockets</span><span>Cloudflare Workers</span><span>Durable Objects</span><span>Vercel
+              Hobby</span></div>
         </div>
         <div class="panel">
           <h3>Security &amp; Media</h3>
-          <div class="tag-cloud"><span>AES-256-GCM</span><span>ECDH P-256</span><span>SHA-256</span><span>Python</span><span>GitHub Releases</span><span>In-App Updates</span></div>
+          <div class="tag-cloud"><span>AES-256-GCM</span><span>ECDH
+              P-256</span><span>SHA-256</span><span>Python</span><span>GitHub Releases</span><span>In-App Updates</span>
+          </div>
         </div>
       </div>
     </section>
@@ -270,13 +279,20 @@
           <span class="eyebrow mono">Copyright &amp; Licensing Registry</span>
           <h2>© 2026 Pankaj Yadav (@pankaj26-cmd)</h2>
           <p class="muted">
-            Every public repository below is licensed under the <strong>MIT License</strong> with explicit attribution. All 5 private repositories carry proprietary <strong>All Rights Reserved</strong> copyright notices (kept private and off this public page).
+            Every public repository below is licensed under the <strong>MIT License</strong> with explicit attribution.
+            All 5 private repositories carry proprietary <strong>All Rights Reserved</strong> copyright notices (kept
+            private and off this public page).
           </p>
         </div>
         <div class="table-wrap">
           <table class="license-table">
             <thead>
-              <tr><th>Repository</th><th>Stack</th><th>Copyright</th><th>License</th></tr>
+              <tr>
+                <th>Repository</th>
+                <th>Stack</th>
+                <th>Copyright</th>
+                <th>License</th>
+              </tr>
             </thead>
             <tbody id="licenseTableBody"></tbody>
           </table>
@@ -320,7 +336,8 @@
       <div class="footer-links">
         <a href="#summit">Summit World</a>
         <a href="https://www.instagram.com/26thpank/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/pankaj-yadav-26b547235/" target="_blank"
+          rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/pankaj26-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://universalcast-p2p.vercel.app" target="_blank" rel="noopener noreferrer">UniversalCast</a>
         <a href="#top">Top ↑</a>
@@ -330,4 +347,5 @@
 
   <script src="app.js"></script>
 </body>
+
 </html>

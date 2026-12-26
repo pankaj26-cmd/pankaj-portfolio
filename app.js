@@ -315,27 +315,8 @@ function drawMonument(m, sx, groundY, t, isFocused, isHovered) {
   ctx.restore();
 }
 
-function updateTooltip(rect) {
-  const tip = $('#hoverTooltip');
-  if (hoveredIdx < 0 || !monumentScreenPos[hoveredIdx]) {
-    tip.classList.add('hidden');
-    return;
-  }
-  const m = MONUMENTS[hoveredIdx];
-  const pos = monumentScreenPos[hoveredIdx];
-  $('#htIcon').textContent = m.icon;
-  $('#htName').textContent = m.displayName;
-  $('#htMeta').textContent = `${m.version} · MIT · ${m.language}`;
-  $('#htDesc').textContent = m.shortDesc;
-  $('#htTags').innerHTML = m.tags.slice(0, 4).map(tg => `<span>${escapeHtml(tg)}</span>`).join('');
-  tip.style.borderColor = m.color;
-  tip.classList.remove('hidden');
-
-  const tipW = Math.min(300, rect.width - 24);
-  const left = Math.max(12, Math.min(rect.width - tipW - 12, pos.x - tipW / 2));
-  const top = Math.max(92, pos.y - 245);
-  tip.style.left = `${left}px`;
-  tip.style.top = `${top}px`;
+function updateTooltip() {
+  // Handled cleanly by the single hover-activated #monumentCard pop-up
 }
 
 function renderWorld() {
@@ -401,7 +382,7 @@ function renderWorld() {
   drawRidge(W, H, camX, 0.48, H*0.70, 76, 0.0055, 3.7, mixRGB([40,68,78],[10,17,32],sh));
   drawRidge(W, H, camX, 0.78, H*0.78, 42, 0.007, 5.2, mixRGB([26,48,46],[7,12,24],sh));
 
-  const groundY = H * 0.67;
+  const groundY = H * 0.60;
   const gg = ctx.createLinearGradient(0, groundY, 0, H);
   gg.addColorStop(0, mixRGB([32,52,48],[10,15,28],sh));
   gg.addColorStop(1, '#060A15');
@@ -648,7 +629,45 @@ function updatePomoUI() {
 document.addEventListener('DOMContentLoaded', () => {
   $('#relicCounter').textContent = `RELICS ${collected.size} / 5`;
 
-  // Monument hover hit-test for instant floating descriptions!
+  // Monument hover hit-test — #monumentCard ONLY appears when hovering a project monument!
+  let cardHideTimer = null;
+  let isCardHovered = false;
+  const monCard = $('#monumentCard');
+
+  function cancelCardHide() {
+    if (cardHideTimer) { clearTimeout(cardHideTimer); cardHideTimer = null; }
+  }
+  function scheduleCardHide() {
+    cancelCardHide();
+    cardHideTimer = setTimeout(() => {
+      if (hoveredIdx < 0 && !isCardHovered) monCard.classList.add('hidden');
+    }, 240);
+  }
+  function showMonumentPopup(i) {
+    cancelCardHide();
+    activeIdx = i;
+    const m = MONUMENTS[i];
+    $('#mTag').textContent = m.peakTag;
+    $('#mTag').style.color = m.color;
+    $('#mTitle').textContent = `${m.displayName} ${m.version}`;
+    $('#mBadge').textContent = m.badge;
+    $('#mDesc').textContent = m.shortDesc;
+    $('#mActionBtn').textContent = m.actionLabel;
+    $('#mActionBtn').style.background = m.color;
+    $('#mRepoLink').href = m.url;
+    const liveEl = $('#mLiveLink');
+    if (m.homepage) { liveEl.href = m.homepage; liveEl.textContent = 'Live App ↗'; liveEl.classList.remove('hidden'); }
+    else if (m.releaseUrl) { liveEl.href = m.releaseUrl; liveEl.textContent = 'Release ↗'; liveEl.classList.remove('hidden'); }
+    else liveEl.classList.add('hidden');
+    $('#mFeedback').textContent = '';
+    monCard.style.borderColor = m.color;
+    monCard.classList.remove('hidden');
+    renderPins();
+  }
+
+  monCard.addEventListener('pointerenter', () => { isCardHovered = true; cancelCardHide(); });
+  monCard.addEventListener('pointerleave', () => { isCardHovered = false; scheduleCardHide(); });
+
   canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect();
     const mx = e.clientX - r.left, my = e.clientY - r.top;
@@ -656,9 +675,10 @@ document.addEventListener('DOMContentLoaded', () => {
       autoCruise = false;
       targetScroll = Math.max(0, Math.min(1, dragStartScroll - (e.clientX - dragStartX) / 680));
       hoveredIdx = -1;
+      scheduleCardHide();
       return;
     }
-    let found = -1, bestD = 72;
+    let found = -1, bestD = 76;
     monumentScreenPos.forEach((p, i) => {
       const d = Math.abs(mx - p.x);
       if (d < bestD && my >= p.y - 165 && my <= p.y + 48) { bestD = d; found = i; }
@@ -666,10 +686,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (found !== hoveredIdx) {
       hoveredIdx = found;
       canvas.style.cursor = found >= 0 ? 'pointer' : 'grab';
-      if (found >= 0) chime(460 + found * 55, 0.08);
+      if (found >= 0) {
+        chime(460 + found * 55, 0.08);
+        showMonumentPopup(found);
+      } else {
+        scheduleCardHide();
+      }
     }
   });
-  canvas.addEventListener('pointerleave', () => { hoveredIdx = -1; dragging = false; });
+  canvas.addEventListener('pointerleave', () => { hoveredIdx = -1; dragging = false; scheduleCardHide(); });
   canvas.addEventListener('pointerdown', e => { dragging = true; dragStartX = e.clientX; dragStartScroll = targetScroll; canvas.style.cursor = 'grabbing'; });
   window.addEventListener('pointerup', () => { dragging = false; canvas.style.cursor = hoveredIdx >= 0 ? 'pointer' : 'grab'; });
   canvas.addEventListener('click', e => {
@@ -677,6 +702,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hoveredIdx >= 0) {
       autoCruise = false; $('#btnCruise').textContent = '▶ Cruise';
       selectMonument(hoveredIdx, true);
+      showMonumentPopup(hoveredIdx);
+    } else {
+      monCard.classList.add('hidden');
     }
   });
   canvas.addEventListener('wheel', e => {

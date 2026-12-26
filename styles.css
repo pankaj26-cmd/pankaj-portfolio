@@ -209,14 +209,20 @@ code {
 .ht-hint { margin-top: 8px; font-size: 10px; color: var(--emerald); }
 
 .summit-hud-bottom {
-  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
   display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
-  pointer-events: none; z-index: 10;
+  pointer-events: none; z-index: 20;
 }
 .monument-card {
   width: min(440px, 100%);
   padding: 15px 17px; border-radius: 18px;
   pointer-events: auto;
+  animation: popIn 0.16s ease-out;
+  border-color: rgba(0, 229, 255, 0.45);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .mc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .mc-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--cyan); }
