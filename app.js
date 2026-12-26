@@ -99,6 +99,24 @@ const CURATED_PROJECTS = [
     url: 'https://github.com/pankaj26-cmd/dot-clock',
     homepage: '', releaseUrl: '',
     pushedAt: '2026-11-18T13:47:44Z'
+  },
+  {
+    name: 'pankaj-portfolio', displayName: 'SUMMIT // 24H Portfolio', version: 'v1.0', icon: '🏔️',
+    language: 'HTML / CSS / JS', categories: ['web', 'live'],
+    license: 'MIT License',
+    shortDesc: 'Living 24-hour interactive Himalayan portfolio with real-time sky, weather VFX, hover monument tooltips, SFX & focus timer.',
+    description: 'Interactive personal portfolio website of Pankaj Yadav (@pankaj26-cmd) featuring a real-time 24-hour Himalayan canvas world, weather VFX (Aurora/Rain/Storm), hover project tooltips, 5/5 collectible relics, Web Audio SFX, Pomodoro focus timer, and live GitHub API auto-sync.',
+    highlights: [
+      'Real-time 24-hour sky engine + Aurora, Rain & Storm VFX',
+      'Hover any mountain monument for instant project summary & tags',
+      '5/5 persistent collectible relics, Web Audio SFX & Focus Timer',
+      'Hosted ₹0 forever on Vercel Hobby with auto-deploy from GitHub'
+    ],
+    tags: ['HTML5 Canvas', 'Web Audio', 'GitHub API', 'Vercel Hobby'],
+    url: 'https://github.com/pankaj26-cmd/pankaj-portfolio',
+    homepage: 'https://pankaj-portfolio-chi-dusky.vercel.app',
+    releaseUrl: '',
+    pushedAt: '2026-12-26T16:33:00Z'
   }
 ];
 
@@ -592,7 +610,7 @@ async function syncGitHub() {
       const repos = await rRes.json();
       const map = new Map(CURATED_PROJECTS.map(p => [p.name.toLowerCase(), { ...p }]));
       for (const r of repos) {
-        if (r.fork || r.private || r.name.toLowerCase() === 'pankaj-portfolio') continue;
+        if (r.fork || r.private) continue;
         const key = r.name.toLowerCase();
         if (map.has(key)) {
           const item = map.get(key);
